@@ -59,4 +59,4 @@ seta(E + LE, 30, D, 30)
 caixa(E, 4, LE, 8, "Estudos incluídos na revisão\n(n = 24)")
 seta(E + LE/2, 24, E + LE/2, 12)
 
-plt.savefig("figures/prisma_revisao.png", dpi=250, bbox_inches="tight")
+plt.savefig("relatorio/images/prisma_revisao.png", dpi=250, bbox_inches="tight")
