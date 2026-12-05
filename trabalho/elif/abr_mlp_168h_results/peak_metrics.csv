@@ -1,0 +1,5 @@
+Model,Peak MAE
+Previous-hour baseline,9.754840579710146
+Previous-day baseline,16.81731884057971
+Previous-week baseline,17.61905797101449
+MLP,8.104037386686906
