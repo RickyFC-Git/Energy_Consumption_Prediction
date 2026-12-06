@@ -1,0 +1,177 @@
+\chapter{Revisão de Literatura}
+
+\section{Método de pesquisa}
+\label{subsec:metodo-pesquisa}
+
+A revisão parte de uma pesquisa no Scopus que devolveu 869 registos, dos quais 24 estudos foram incluídos. A pesquisa incidiu sobre o título, o resumo e as palavras-chave, e combinou quatro grupos de termos, ligados por \texttt{AND}:
+
+\begin{itemize}
+  \item \textbf{Problema:} \emph{load forecasting}, \emph{energy consumption forecasting}, \emph{electricity demand forecasting}, \emph{energy demand prediction}, \emph{consumption prediction};
+  \item \textbf{Contexto:} \emph{building*}, \emph{campus}, \emph{universit*};
+  \item \textbf{Métodos:} \emph{deep learning}, \emph{neural network*}, LSTM, GRU, \emph{recurrent neural}, \emph{convolutional neural}, \emph{transformer*};
+  \item \textbf{Horizonte:} \emph{short-term}, \emph{hour-ahead}, \emph{hourly}, \emph{day-ahead}.
+\end{itemize}
+
+Foram considerados artigos de revista, revisões e atas de conferência em inglês, publicados a partir de 2020.
+
+Antes da triagem foram removidos 499 registos com palavras-chave fora do âmbito do trabalho: redes elétricas e microrredes (\emph{smart grid}, \emph{microgrid}, \emph{demand response}), edifícios residenciais (\emph{residential building}, \emph{housing}, \emph{smart homes}), sistemas de climatização (\emph{HVAC}, \emph{cooling}), meteorologia e métodos de otimização ou decomposição do sinal. Os 370 registos restantes foram triados pela leitura do título e do resumo, e 25 artigos foram lidos na íntegra. Um deles foi excluído por não ter sido possível obter o texto integral, pelo que a revisão assenta em 24 estudos: 23 experimentais e uma revisão (Figura~\ref{fig:prisma}).
+
+Cada artigo foi registado numa ficha comum, com o problema e o dataset, o horizonte e as variáveis, os modelos e baselines, a divisão dos dados, as métricas, as limitações e a fiabilidade do protocolo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{Figures/Theme/prisma_revisao.png}
+  \caption{Diagrama PRISMA da seleção dos estudos.}
+  \label{fig:prisma}
+\end{figure}
+
+\section{Caracterização dos estudos}
+\label{subsec:caracterizacao}
+
+Dos 23 estudos experimentais, só 4 comparam os modelos com um baseline simples, 10 declaram uma divisão cronológica dos dados e 6 deixam claro que preveem o passo seguinte (Tabela~\ref{tab:estudos}). A maioria trata consumo elétrico de edifícios ou campus universitários, mas há exceções: Sim et al. (2022) preveem consumo de gás e Cordeiro-Costas et al. (2023) estudam uma habitação unifamiliar. Ambos foram mantidos pelo contributo metodológico: o primeiro pela seleção de variáveis de entrada e o segundo pela comparação entre modelos de aprendizagem automática e profunda com variáveis temporais cíclicas. A resolução vai de 5~min a 1~dia e o horizonte vai do passo seguinte a 72~h, pelo que os erros de artigos diferentes não são diretamente comparáveis. Li et al. (2025) é uma revisão qualitativa, sem método de pesquisa descrito, e serve apenas de enquadramento.
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \caption{Estudos experimentais incluídos na revisão, por ordem alfabética (parte 1 de 2).}
+  \label{tab:estudos}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{|p{0.15\linewidth}|p{0.18\linewidth}|p{0.14\linewidth}|p{0.19\linewidth}|p{0.11\linewidth}|p{0.11\linewidth}|}
+    \hline
+    \raggedright\textbf{Estudo} & \raggedright\textbf{Caso de estudo} & \raggedright\textbf{Resolução; horizonte} & \raggedright\textbf{Modelos de DL} & \raggedright\textbf{Baseline simples} & \textbf{Divisão cronológica} \\
+    \hline
+    \raggedright Ahmed et al. (2024) & \raggedright Campus com mais de 50 edifícios, Canadá & \raggedright Horária; 24~h & \raggedright CNN 1D + encoder-decoder GRU com atenção, LSTM, GRU & \raggedright Não & Não declarada \\
+    \hline
+    \raggedright Akter et al. (2025) & \raggedright 2 edifícios académicos, UBC, Canadá & \raggedright Horária; t+1 e 1--48~h & \raggedright CNN-LSTM-MLP, LSTM, GRU, BiLSTM, CNN & \raggedright Sim (persistência, média) & Não declarada \\
+    \hline
+    \raggedright Al Enany et al. (2026) & \raggedright Laboratório universitário & \raggedright $\sim$10~min; passo seguinte & \raggedright LSTM, GRU, CNN-LSTM, Transformer & \raggedright Sim (persistência) & Sim \\
+    \hline
+    \raggedright Amami et al. (2025) & \raggedright Campus Duques de Soria, Espanha & \raggedright Horária; recursiva até 72~h & \raggedright MLP, LSTM & \raggedright Sim (dia anterior) & Não declarada \\
+    \hline
+    \raggedright Bellahsen e Dagdougui (2021) & \raggedright Distrito de 5 edifícios, Montréal & \raggedright 15~min; t+1, 2~h e 24~h & \raggedright MLP, LSTM, Seq2Seq & \raggedright Não & Sim \\
+    \hline
+    \raggedright Bui et al. (2020) & \raggedright Universidade Kookmin, Seul & \raggedright Horária; t+1 & \raggedright RNN multiescala & \raggedright Não & Não descrita \\
+    \hline
+    \raggedright Cao (2025) & \raggedright Complexo comercial, Wuhan & \raggedright 15~min; não definido & \raggedright CNN 1D + LSTM & \raggedright Não & Não descrita \\
+    \hline
+    \raggedright Chiu et al. (2023) & \raggedright Habitações e edifício comercial, EUA & \raggedright 10--15~min; passo seguinte & \raggedright CNN-GRU, CNN-LSTM, LSTM, GRU & \raggedright Não & Não declarada \\
+    \hline
+    \raggedright Cordeiro-Costas et al. (2023) & \raggedright Habitação unifamiliar de teste, EUA & \raggedright Horária; não definido & \raggedright MLP, LSTM, CNN 1D & \raggedright Não & Não declarada \\
+    \hline
+    \raggedright Durand et al. (2022) & \raggedright Edifício RSF (NREL), EUA & \raggedright 5~min; não definido & \raggedright LSTM & \raggedright Não & Não declarada \\
+    \hline
+    \raggedright Elhabyb et al. (2024) & \raggedright 3 edifícios universitários & \raggedright Diária; não definido & \raggedright LSTM & \raggedright Não & Não (validação cruzada) \\
+    \hline
+    \raggedright Gao et al. (2020) & \raggedright 3 edifícios de escritórios, China & \raggedright Diária; dia seguinte & \raggedright 2D-CNN com atenção, seq2seq, LSTM & \raggedright Não & Sim \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \scriptsize
+  \caption{Estudos experimentais incluídos na revisão, por ordem alfabética (parte 2 de 2).}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{|p{0.15\linewidth}|p{0.18\linewidth}|p{0.14\linewidth}|p{0.19\linewidth}|p{0.11\linewidth}|p{0.11\linewidth}|}
+    \hline
+    \raggedright\textbf{Estudo} & \raggedright\textbf{Caso de estudo} & \raggedright\textbf{Resolução; horizonte} & \raggedright\textbf{Modelos de DL} & \raggedright\textbf{Baseline simples} & \textbf{Divisão cronológica} \\
+    \hline
+    \raggedright Gao e Ruan (2021) & \raggedright Edifício de escritórios, Qingdao & \raggedright Diária; dia seguinte (recursiva) & \raggedright Encoder-decoder LSTM, atenção, Transformer & \raggedright Não & Sim \\
+    \hline
+    \raggedright Hu et al. (2023) & \raggedright 56 edifícios não residenciais, Reino Unido & \raggedright 30~min; 24~h & \raggedright LSTM, encoder-decoder LSTM, CNN-LSTM & \raggedright Sim (dia e semana anteriores) & Sim \\
+    \hline
+    \raggedright Jung et al. (2021) & \raggedright 3 edifícios de escritórios, EUA e Coreia & \raggedright Horária; 1--24~h & \raggedright GRU com atenção, GRU, LSTM, DNN & \raggedright Não & Sim \\
+    \hline
+    \raggedright Kim et al. (2025) & \raggedright Edifício comercial, Filadélfia & \raggedright Horária; não definido & \raggedright LSTM & \raggedright Não & Não declarada \\
+    \hline
+    \raggedright Mariano-Hernández et al. (2022) & \raggedright 2 faculdades, Universidade de Valladolid & \raggedright 15~min; 24~h & \raggedright CNN 1D, TCN & \raggedright Não & Sim \\
+    \hline
+    \raggedright Ogunjuyigbe et al. (2021) & \raggedright Universidade de Ibadan, Nigéria & \raggedright Horária; ambíguo & \raggedright LSTM & \raggedright Não & Sim \\
+    \hline
+    \raggedright Perakis et al. (2025) & \raggedright Campus da HMU, Heraklion & \raggedright Horária; não declarado & \raggedright LSTM & \raggedright Não & Sim \\
+    \hline
+    \raggedright Ribeiro et al. (2022) & \raggedright Armazém logístico, Irlanda & \raggedright Horária; t+1 & \raggedright RNN, LSTM, GRU & \raggedright Não & Sim \\
+    \hline
+    \raggedright Sadeghian Broujeny et al. (2023) & \raggedright Gabinete universitário, Itália & \raggedright 5~min; t+1 & \raggedright NARX-MLP, LSTM, GRU & \raggedright Não & Não declarada \\
+    \hline
+    \raggedright Sim et al. (2022) & \raggedright Edifício universitário, Seul (gás) & \raggedright Horária; 24~h & \raggedright LSTM & \raggedright Não & Não (aleatória) \\
+    \hline
+    \raggedright Sun et al. (2020) & \raggedright 3 edifícios comerciais, Xangai & \raggedright Não indicada; 1~h & \raggedright LSTM, BPNN & \raggedright Não & Não declarada \\
+    \hline
+  \end{tabular}
+\end{table}
+
+\section{Modelos de previsão a curto prazo}
+\label{subsec:modelos}
+
+Nos estudos analisados não há um vencedor consistente entre aprendizagem profunda (DL) e modelos de árvores, e as diferenças entre arquiteturas de DL são pequenas.
+
+\begin{itemize}
+  \item \textbf{DL contra modelos clássicos.} O LSTM supera a regressão linear múltipla e o SARIMAX num campus nigeriano, mas sem baseline simples (Ogunjuyigbe et al., 2021). Com a persistência como referência, o GRU reduz o MAE em cerca de 28\% num laboratório universitário (Al Enany et al., 2026), e o híbrido CNN-LSTM-MLP reduz-o em 19\% num edifício do campus da UBC (Akter et al., 2025).
+  \item \textbf{Árvores competitivas.} O XGBoost tem o menor RMSE na hora seguinte, à frente de RNN, LSTM e GRU (Ribeiro et al., 2022). No campus de Soria, Random Forest e MLP têm MAPE de 9,51\% e 9,66\%, contra 12,09\% do LSTM (Amami et al., 2025). Em Heraklion, Random Forest, LightGBM e LSTM convergem para um MAE de 1,12--1,18~kWh (Perakis et al., 2025), e num distrito de Montréal a Random Forest tem o menor erro nos três horizontes (Bellahsen e Dagdougui, 2021).
+  \item \textbf{Depende do regime.} Os modelos de árvores vencem quando o padrão é estável, e a CNN 1D e a TCN quando há mudanças bruscas (Mariano-Hernández et al., 2022).
+  \item \textbf{Variantes de DL.} A atenção traz ganhos pequenos sobre GRU e LSTM (Jung et al., 2021; Ahmed et al., 2024), o CNN-GRU melhora o RMSE mas não o MAE (Chiu et al., 2023) e uma RNN multiescala, com janelas de 6~h e 168~h, segue bem o padrão diário (Bui et al., 2020). Em Gao e Ruan (2021) a atenção e o Transformer não melhoram a exatidão e servem sobretudo para interpretar o modelo.
+  \item \textbf{Pouca diferença entre modelos.} Usando só o consumo passado, cinco modelos (NARX-MLP, LSTM, GRU, árvore de decisão e XGBoost) atingem todos um $R^2$ de cerca de 0,95 (Sadeghian Broujeny et al., 2023).
+\end{itemize}
+
+A conclusão de Li et al. (2025), de que o DL é superior, não se confirma assim nas comparações diretas, que raramente incluem baselines simples ou repetições do treino. O caso mais claro é o de Hu et al. (2023): em 56 edifícios, a previsão ingénua da mesma hora da semana anterior supera os três modelos de DL.
+
+\section{Variáveis de entrada e engenharia de características}
+\label{subsec:variaveis}
+
+O histórico do próprio consumo e a hora do dia concentram a maior parte da informação útil para prever. A meteorologia traz pouco ganho em vários estudos, mas pesa mais onde há aquecimento ou arrefecimento fortes.
+
+Sadeghian Broujeny et al. (2023) obtêm um $R^2$ de cerca de 0,95 só com o consumo passado, e de 0,74--0,78 só com CO\textsubscript{2}, compostos orgânicos voláteis e ocupação. Em Soria, o histórico com a hora do dia foi a melhor configuração nos três modelos, e as variáveis extra não a melhoraram (Amami et al., 2025). Em Montréal, a temperatura e a humidade relativa contam logo a seguir aos consumos anteriores (Bellahsen e Dagdougui, 2021).
+
+\begin{itemize}
+  \item \textbf{Consumos anteriores (lags).} Os mais usados são os da hora anterior, do dia anterior (24~h) e da semana anterior (168~h) (Ogunjuyigbe et al., 2021; Perakis et al., 2025; Jung et al., 2021), ou janelas escolhidas pela autocorrelação: 25~h (Mariano-Hernández et al., 2022), 20 a 24~h (Amami et al., 2025) e 48~h (Ribeiro et al., 2022). Bellahsen e Dagdougui (2021) confirmam, por análise SHAP, que os lags de 1 dia e de 1 semana são os mais importantes.
+  \item \textbf{Tempo cíclico e calendário.} A hora é representada por seno e cosseno em Al Enany et al. (2026), e Jung et al. (2021) aplicam a mesma codificação ao mês, ao dia e ao dia da semana. Os feriados entram em Jung et al. (2021), Sun et al. (2020), Mariano-Hernández et al. (2022) e Perakis et al. (2025).
+  \item \textbf{Seleção de variáveis.} Usa-se SHAP (Sim et al., 2022), PCA com autocorrelação (Durand et al., 2022) e MRMR com correlação de Pearson (Sun et al., 2020). Os três estudos têm protocolos pouco claros ou não cronológicos, por isso aproveita-se a ideia, mas não os números.
+  \item \textbf{Normalização.} A escolha da transformação muda muito o erro (Kim et al., 2025). Vários estudos normalizam antes de dividir os dados, ou não dizem em que conjunto ajustam a normalização (Ahmed et al., 2024; Akter et al., 2025; Bellahsen e Dagdougui, 2021).
+\end{itemize}
+
+Há também risco de fuga de informação, quando entram variáveis medidas no próprio instante a prever. Sadeghian Broujeny et al. (2023) não esclarecem se usam variáveis exógenas de t+1, Sun et al. (2020) e Jung et al. (2021) não dizem se a temperatura é medida ou prevista, e Gao et al. (2020) usam a meteorologia real do dia previsto, o que os próprios autores reconhecem dar resultados ``ideais''.
+
+\section{Protocolos de avaliação e baselines}
+\label{subsec:protocolos}
+
+A maior fragilidade dos estudos está no protocolo de avaliação: sem baseline simples e sem divisão cronológica, não é possível saber quanto vale realmente o ganho dos modelos.
+
+\begin{itemize}
+  \item \textbf{Protocolos de referência.} Al Enany et al. (2026) dividem os dados cronologicamente antes de criar as sequências, ajustam a normalização só no treino e rejeitam sequências com falhas em vez de as interpolar. Jung et al. (2021) ajustam o min-max só no treino e testam no último ano. Hu et al. (2023) avaliam em janela deslizante (\emph{walk-forward}), com 65, 16 e 9 semanas de treino, validação e teste. Bellahsen e Dagdougui (2021) escolhem os hiperparâmetros na validação.
+  \item \textbf{Baselines.} Com a persistência como referência, o GRU tem um MAE de 0,0177~kW contra 0,0247~kW (Al Enany et al., 2026). Com a mesma hora do dia anterior, o MAPE de 18,90\% compara com 9,51\% da Random Forest (Amami et al., 2025). Hu et al. (2023) mostram que a mesma hora da semana anterior fica perto dos modelos de aprendizagem automática e à frente dos três de DL. Nos restantes 19 estudos não é possível saber quanto vale o ganho.
+  \item \textbf{Divisão dos dados e escolhas no teste.} Sim et al. (2022) dividem os dados ao acaso e Elhabyb et al. (2024) usam validação cruzada sem ordem temporal. Em Durand et al. (2022), Sadeghian Broujeny et al. (2023), Ribeiro et al. (2022), Mariano-Hernández et al. (2022) e Ahmed et al. (2024), os hiperparâmetros, lags ou janelas parecem escolhidos com o conjunto de teste.
+  \item \textbf{Métricas.} O MAPE é instável quando a série tem zeros, e por isso Al Enany et al. (2026) excluem-no. Alguns estudos usam uma só métrica (Perakis et al., 2025; Mariano-Hernández et al., 2022), e 11 dos 23 têm incoerências entre o resumo, as tabelas e o texto.
+  \item \textbf{Análise de erros.} Bui et al. (2020) mostram picos previstos muito abaixo do real. Al Enany et al. (2026) usam uma perda quantílica que reduz a subestimação dos picos de 73--100\% para 26,6\%, à custa de exatidão. Jung et al. (2021) encontram erros maiores em fins de semana, feriados e no inverno, e Perakis et al. (2025) e Mariano-Hernández et al. (2022) descrevem mudanças de regime no consumo.
+  \item \textbf{Custo computacional.} Raramente é reportado. Jung et al. (2021) indicam os tempos de treino, Al Enany et al. (2026) o tempo por amostra, e Akter et al. (2025) o número de parâmetros, a memória e o tempo de inferência.
+\end{itemize}
+
+\section{Lacunas e posicionamento do trabalho}
+\label{subsec:lacunas}
+
+A lacuna mais clara é de protocolo e não de arquitetura: poucos estudos permitem saber se a aprendizagem profunda supera um baseline simples numa previsão da hora seguinte com divisão cronológica. Nos 23 estudos experimentais:
+
+\begin{itemize}
+  \item só 4 incluem um baseline simples (Al Enany et al., 2026; Amami et al., 2025; Hu et al., 2023; Akter et al., 2025);
+  \item só 10 declaram uma divisão cronológica dos dados;
+  \item só 6 definem explicitamente a previsão do passo seguinte;
+  \item 5 parecem escolher hiperparâmetros, lags ou janelas no conjunto de teste;
+  \item só 4 repetem o treino (Ribeiro et al., 2022; Chiu et al., 2023; Sadeghian Broujeny et al., 2023; Al Enany et al., 2026), este último só para o modelo proposto;
+  \item só 4 analisam os erros por picos, meses ou tipos de dia (Bui et al., 2020; Al Enany et al., 2026; Jung et al., 2021; Bellahsen e Dagdougui, 2021).
+\end{itemize}
+
+Este trabalho não propõe uma arquitetura nova. O contributo é aplicar um protocolo completo à previsão do consumo elétrico horário dos edifícios ABR, C e ICSTM do campus da Universidade Valahia de T\^{a}rgovi\c{s}te (Roménia), com os dados do projeto E-LAND (E-LAND, 2022):
+
+\begin{enumerate}
+  \item Previsão do consumo da hora seguinte, com pelo menos dois modelos de aprendizagem profunda comparados com dois baselines simples: a persistência (o consumo da hora anterior) e o consumo da mesma hora do dia anterior.
+  \item Divisão cronológica em treino, validação e teste, normalização ajustada só no treino e hiperparâmetros escolhidos só na validação.
+  \item Avaliação com MAE, RMSE e $R^2$, sem MAPE, porque a série do ICSTM tem horas com consumo nulo (Al Enany et al., 2026).
+  \item Análise dos erros por períodos, picos e sub ou sobrestimação, e comparação do custo computacional.
+  \item Quatro variáveis de entrada: a hora do dia em seno e cosseno, o consumo da hora anterior e o consumo da mesma hora do dia anterior. O dataset não tem meteorologia nem ocupação, e os estudos de Sadeghian Broujeny et al. (2023) e Amami et al. (2025) sugerem que o histórico e a hora captam a maior parte da informação. O consumo da semana anterior, importante em Bellahsen e Dagdougui (2021), foi testado mas não usado, porque melhorou o erro em apenas 1--5\%. As variáveis de calendário também não foram usadas.
+\end{enumerate}
+
+Os dados têm ainda uma mudança de regime em 2020: o consumo médio desce cerca de 27--29\% nos três edifícios, semelhante à relatada por Perakis et al. (2025). A divisão dos dados e a análise de erros têm de ter isto em conta.
+
+% Faz com que as 25 referências apareçam na lista de referências do relatório
+% (desde que o referencias.bib esteja carregado no documento principal).
+\nocite{eland2022dataset,ahmed2024,akter2025,alenany2026,amami2025,bellahsen2021,bui2020,cao2025,chiu2023,cordeirocostas2023,durand2022,elhabyb2024,gao2020,gaoruan2021,hu2023,jung2021,kim2025,li2025,marianohernandez2022,ogunjuyigbe2021,perakis2025,ribeiro2022,sadeghianbroujeny2023,sim2022,sun2020}

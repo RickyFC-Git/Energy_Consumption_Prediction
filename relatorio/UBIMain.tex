@@ -1,0 +1,71 @@
+% Adicionar pacotes e configurações
+\documentclass[pt]{UBIReport}
+
+% Document Variables (Title, Author, etc.)
+\input{Variables/Variables}
+
+
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{dirtree}     % Necessário para a árvore
+\usepackage{fontawesome5} % Necessário se você usou
+\usepackage{csquotes}
+\usepackage[style=apa, backend=biber]{biblatex}
+\addbibresource{referencias.bib}   % aqui leva o .bib
+\raggedbottom
+
+
+\lstdefinestyle{mypython}{
+    language=Python,
+    backgroundcolor=\color{gray!10},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    stringstyle=\color{orange},
+    commentstyle=\color{gray!60}\itshape,
+    showstringspaces=false,
+    frame=single,
+    breaklines=true
+}
+
+\lstdefinestyle{sqlstyle}{
+    language=SQL,
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false
+}
+
+\begin{document}
+
+% Edição
+\include{Matter/00-Cover}
+\include{Matter/01-FPage}
+
+
+% Indíces
+\tableofcontents
+\listoffigures
+
+% Capítulos
+\include{Chapters/01-RevisaodeLiteratura}
+\include{Chapters/02-AnaliseePreparacaodosDados}
+\include{Chapters/03-Carregamento}
+
+\nocite{*}
+\printbibliography[title={Referências}]
+
+% Edição
+\input{Matter/08-BPage}
+
+
+
+\end{document}

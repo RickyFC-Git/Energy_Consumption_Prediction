@@ -1,0 +1,57 @@
+\chapter{Preparação dos Dados}
+
+O nosso dataset consiste em registos de consumo de eletricidade e de energia térmica para diferentes edifícios universitários, designadamente ABR, C e ICSTM, relativos aos anos de 2019 e 2020 e ficheiros relativos à produção de energia através de instalações 
+fotovoltaicas, energia solar térmica e uma pequena instalação eólica. Para analisarmos estes ficheiros, foram agrupados para efeitos analíticos os csv da seguinte forma:
+
+\begin{itemize}
+    \item Consumo elétrico: foram agrupados três csvs que representam os três edifícios, contendo cada um duas colunas representando os anos(2019 e 2020)
+    \item Consumo térmico: tem a mesma extrutura que o consumo elétrico
+    \item Produção Fotovoltaica: os três csvs que representam cada um parque de produção foram agrupados representando cada coluna os parques de produção
+    \item Produção solar: manteve-se apenas o csv deste tipo de produção
+    \item Produção éolica: manteve-se também apenas o csv deste tipo de produção
+\end{itemize}
+
+Estes foram analisados individualmente em notebooks para conseguirmos perceber melhor como cada grupo funcionava e podermos no final escolher qual o edifíciom,o tipo de consumo e de produção mais interessante para avançar. 
+
+\section{Consumo Elétrico}
+Este grupo não contém qualquer tipo de dados em falta ou duplicados, contudo existe muitos valores a zeros, no edifício ICSTM, principalmente em 2020 com ≃7,5\% do total. 
+
+
+No gráfico seguinte é possível visualizar a diferença de consumo entre os dois anos em análise e entre os vários edifícios. É possível concluir que o edifício ABR tem valores muito elevados em 2019, comparado com o ano seguinte e também com os outros edifícios
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/consumo_medio_eletrico.png}
+    \caption{Consumo médio elétrico por edifício}
+    \label{fig:linhas}
+\end{figure}
+
+
+
+Em seguida, também foi feita a mesma análise por horas. Novamente nota-se que o ABR
+
+
+\subsection{Consumo Térmico}
+Neste grupo novamente não temos valores em falta e temos em todos os edifícios o mesmo número de registos iguais a zero o que assumimos que equivale aos meses de verão onde os aquecedores não são necessários.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/consumo_termico_mensal.png}
+    \caption{Consumo térmico mensal}
+    \label{fig:histograma}
+\end{figure}
+
+Nos padrões podemos observar que o ABR é o edifício com maior consumo e pode-se notar que existe um pico da meia noite até às seis da manhã que são as horas de maior frio. Também nota-se um padrão na diferença dos fins de semana para os dias de semana, isto deve-se ao facto de a maior parte da comunidade universitária frequentar estes estabelecimentos durante a semana e não aos fins de semana.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/padroes_termico.png}
+    \caption{Consumo térmico mensal}
+    \label{fig:histograma}
+\end{figure}
+
+Em suma, este grupo tem maiores valores em alturas de inverno e menores, quase 0 em alturas de verão. O edifício que utiliza mais desta energia é o ABR e o que utiliza menos é o ICSTM. 
+
+\subsection{Produção Fotovoltaica}
+Este grupo houve alguns problemas relativamente aos passados, sendo que foram identificados em valores inconsistentes 89 valores. Estes indicam produção 
+
