@@ -1,0 +1,99 @@
+\chapter{Desenvolvimento dos modelos}
+
+Foram desenvolvidos dois modelos de aprendizagem profunda para prever o consumo elétrico do edifício ABR na hora seguinte, sendo eles:
+\begin{itemize}
+    \item Multilayer Perceptron (MLP)
+    \item Long Short-Term Memory (LSTM)
+\end{itemize}
+Ambos usam as mesmas entradas, a mesma divisão dos dados e as mesmas referências, para que a comparação seja direta.
+
+
+\section{Escolha das arquiteturas}
+O MLP foi escolhido como modelo de base por ser: 
+\begin{itemize}
+    \item Simples;
+    \item Rápido de treinar;
+    \item Adequado a entradas de dimensão fixa, como uma janela de consumos anteriores.
+\end{itemize}
+A LSTM foi escolhida por ser uma rede recorrente desenhada para aprender dependências temporais em sequências, o que se ajusta à forte autocorrelação do consumo com a hora anterior, o dia anterior e a semana anterior.
+A comparação entre os dois permite perceber se modelar explicitamente a ordem temporal traz vantagem em relação a uma rede que trata a janela como um vetor de valores.
+
+
+\section{Construção das sequências de entrada}
+Cada amostra usa o consumo das últimas 168 horas (uma semana completa, de $t-167$ a $t$) para prever o consumo da hora $t+1$. A janela de uma semana inclui os ciclos diário e semanal identificados na análise exploratória. A esta janela juntam-se o seno e o cosseno da hora do dia de $t+1$, que é conhecida antecipadamente e não contém informação sobre o consumo futuro.
+
+\begin{itemize}
+    \item \textbf{MLP:} as 168 horas de consumo e as duas variáveis da hora formam um vetor de 170 entradas.
+    \item \textbf{LSTM:} as entradas formam uma sequência de 168 passos, em que cada passo tem o consumo dessa hora e o seno e o cosseno da hora de $t+1$, num tensor de dimensão $168 \times 3$.
+\end{itemize}
+
+As janelas que atravessam a passagem de 28 de fevereiro para 1 de março de 2020 foram descartadas, porque o dia 29 de fevereiro não existe na série. Ficaram 17\,184 amostras válidas. Um teste automático confirmou que nenhuma entrada depende de valores posteriores ao instante da previsão: ao alterar os valores futuros da série, as entradas das amostras anteriores mantêm-se iguais.
+
+\section{Arquitetura e treino}
+
+\begin{table}[H]
+    \centering
+    \small
+    \label{tab:arquiteturas}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+        \toprule
+        & \textbf{MLP} & \textbf{LSTM} \\
+        \midrule
+        Camadas ocultas & 2 densas (64 e 32, ReLU) & 2 LSTM (64 unidades) + 1 densa (32, ReLU) \\
+        Regularização & --- & \textit{Dropout} de 0,2 \\
+        Saída & 1 neurónio linear & 1 neurónio linear \\
+        Parâmetros treináveis & 13\,057 & 53\,057 \\
+        Função de perda & MSE & MSE \\
+        Otimizador & Adam ($\eta = 0{,}001$) & Adam ($\eta = 0{,}001$) \\
+        Tamanho do lote & 64 & 64 \\
+        Épocas máximas & 100 & 80 \\
+        Paragem antecipada & Paciência de 10 épocas & Paciência de 12 épocas \\
+        Melhor época & 6 & 1 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Arquitetura e hiperparâmetros de treino dos modelos}
+\end{table}
+
+Em ambos os modelos, a paragem antecipada (\textit{early stopping}) monitoriza o erro no conjunto de validação e repõe os pesos da melhor época. Na LSTM, a taxa de aprendizagem é ainda reduzida para metade quando o erro de validação não melhora durante 5 épocas. Foi usada a semente 42 para garantir a reprodutibilidade.
+
+\section{Modelos de referência}
+Para contextualizar o desempenho dos modelos, foram usadas três referências simples, que só usam informação disponível no instante $t$:
+\begin{itemize}
+    \item \textbf{Persistência:} o consumo previsto é igual ao da hora anterior ($\hat{y}_{t+1} = y_t$);
+    \item \textbf{Mesma hora do dia anterior:} $\hat{y}_{t+1} = y_{t-23}$;
+    \item \textbf{Mesma hora da semana anterior:} $\hat{y}_{t+1} = y_{t-167}$.
+\end{itemize}
+
+\section{Divisão dos dados}
+As amostras foram divididas cronologicamente pelo instante do alvo, sem mistura aleatória: 70\% para treino (de 8 de janeiro de 2019 a 31 de maio de 2020, 12\,028 amostras), 15\% para validação (até 15 de setembro de 2020, 2\,578 amostras) e 15\% para teste (até 31 de dezembro de 2020, 2\,578 amostras). Os normalizadores (\textit{StandardScaler}) das entradas e do alvo foram ajustados apenas com o conjunto de treino. A validação foi usada para a paragem antecipada e o teste apenas para a avaliação final.
+
+
+\section{Comparação dos modelos}
+
+\begin{table}[H]
+    \centering
+    \label{tab:comparacao_modelos}
+    \begin{tabular}{lrrrrrr}
+        \toprule
+        & \multicolumn{3}{c}{Validação} & \multicolumn{3}{c}{Teste} \\
+        \cmidrule(lr){2-4} \cmidrule(lr){5-7}
+        Modelo & MAE & RMSE & R\textsuperscript{2} & MAE & RMSE & R\textsuperscript{2} \\
+        \midrule
+        Persistência & 4,017 & 6,310 & 0,620 & 3,225 & 5,851 & 0,846 \\
+        Dia anterior & 5,289 & 8,378 & 0,330 & 5,170 & 10,328 & 0,519 \\
+        Semana anterior & 6,144 & 8,907 & 0,243 & 5,860 & 9,354 & 0,606 \\
+        MLP & 4,006 & 5,593 & 0,701 & 3,542 & 4,823 & 0,895 \\
+        LSTM & 3,796 & 5,448 & 0,717 & 3,254 & 5,313 & 0,873 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Desempenho na validação e no teste, e custo computacional}
+\end{table}
+
+Com base nos resultados da Tabela~\ref{tab:comparacao_modelos}, vemos que:
+
+\begin{itemize}
+    \item \textbf{Na validação}, a LSTM é o modelo com menor erro nas três métricas, enquanto o MLP tem um MAE praticamente igual ao da persistência.
+    \item \textbf{No teste}, nenhum dos modelos consegue um MAE melhor do que a persistência. No entanto, ambos têm um RMSE mais baixo e um R\textsuperscript{2} mais alto, o que significa que cometem menos erros grandes. O MLP é o modelo com melhor RMSE e R\textsuperscript{2}.
+    \item \textbf{Os dois modelos generalizam bem}, já que o desempenho no teste não é pior do que na validação. Ainda assim, a LSTM teve o menor erro de validação logo na primeira época e, a partir daí, o erro de treino continuou a descer enquanto o de validação subiu, o que indica sobreajuste. O MLP teve o melhor erro de validação na época 6.
+    \item \textbf{A LSTM é bastante mais pesada do que o MLP}: tem cerca de 53 mil parâmetros e demorou 344 segundos a treinar, contra cerca de 13 mil parâmetros e 10 segundos do MLP. Como os modelos foram treinados em ambientes diferentes, os tempos são apenas indicativos, mas mostram que o custo extra da LSTM não se traduz numa vantagem clara no teste.
+\end{itemize}
