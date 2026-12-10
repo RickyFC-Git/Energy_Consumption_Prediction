@@ -2,7 +2,12 @@
 Nesta seção, apresentamos a definição do problema de previsão de consumo de energia elétrica, estabelecendo os objetivos e as métricas de avaliação do modelo para o edifício ABR. A seguir, detalhamos a definição do problema, os objetivos e as métricas utilizadas para avaliar o desempenho do modelo.
 
 \section{Variável Alvo}
-A variável alvo do problema é a previsão do consumo de energia elétrica do edifício ABR hora a hora. A sua unidade é KWh (quilowatt-hora). A sua escala, durante o treino, o alvo é normalizado (média e desvio-padrão calculados apenas no conjunto de treino, secção 4.5), para facilitar a aprendizagem da rede. As previsões são depois convertidas de volta para kWh, e todas as métricas (MAE, RMSE, R²) e gráficos são calculados nessa unidade original, para que os erros tenham interpretação física e sejam comparáveis entre modelos e baselines. métricas (MAE, RMSE, R²) e gráficos são calculados em kWh, depois de reverter a normalização.
+\begin{itemize}
+  \item \textbf{Alvo:} $y_{t+1}$, o consumo horário de eletricidade do edifício na hora $t+1$.
+  \item \textbf{Unidade:} kWh por hora (equivalente a kW médios na hora).
+  \item \textbf{Escala:} durante o treino, o alvo é normalizado (média e desvio-padrão calculados apenas no conjunto de treino, secção~4.5), para facilitar a aprendizagem da rede. As previsões são depois convertidas de volta para kWh, e todas as métricas (MAE, RMSE, $R^2$) e gráficos são calculados nessa unidade original, para que os erros tenham interpretação física e sejam comparáveis entre modelos e \textit{baselines}.
+  \item \textbf{Série usada:} a coluna \texttt{consumo} produzida na secção~4.2, isto é, o consumo original com as sequências curtas de zeros (até 3\,h) interpoladas. Os valores atípicos foram assinalados mas mantidos, porque correspondem a consumo real que o modelo deve aprender a antecipar.
+\end{itemize}
 
 \section{Horizonte de Previsão}
 
@@ -11,3 +16,28 @@ A variável alvo do problema é a previsão do consumo de energia elétrica do e
   \item \textbf{Frequência de previsão:} de hora a hora. A cada nova medição $y_t$ a janela avança uma hora e produz-se nova previsão (esquema de janela deslizante, com $y_{t+1}$ real usado apenas para avaliar, nunca para prever).
   \item O código aceita $H > 1$ apenas para facilitar a extensão a horizontes superiores prevista no enunciado. \textbf{Todos os resultados obrigatórios usam $H = 1$.}
 \end{itemize}
+
+\section{Variáveis de Entrada}
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize % Reduz o tamanho da fonte (podes usar \scriptsize se quiseres ainda mais pequena)
+    \setlength{\tabcolsep}{4pt} % Reduz o espaço horizontal entre colunas (o padrão é 6pt)
+    \renewcommand{\arraystretch}{1.15} % Espaçamento vertical entre linhas mais compacto
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.5cm} >{\raggedright\arraybackslash}p{2.1cm} c >{\raggedright\arraybackslash}X}
+        \toprule
+        \textbf{Grupo} & \textbf{Variável} & \textbf{Definição} & \textbf{Dim.} & \textbf{Justificação} \\
+        \midrule
+        Histórico & Janela de consumo & $y_{t-L+1}, \dots, y_t$ (kWh) & $L$ & Na análise exploratória (4.1) o consumo tem autocorrelação muito alta com a hora anterior (0,92 a 0,97 em ABR e C) e com a mesma hora do dia anterior (0,65 a 0,87), e há ciclo semanal. Uma janela de 24 h cobre o ciclo diário e uma de 168 h cobre também o semanal \\
+        \midrule
+        Calendário de $t + 1$ & Hora do dia & $\sin(2\pi\, h/24)$, $\cos(2\pi\, h/24)$ & 2 & O perfil diário é claro e diferente em cada edifício (picos às 10--11 h no ABR, 21--22 h no C, 6--14 h no ICSTM). A codificação cíclica faz com que as 23 h e as 0 h fiquem próximas \\
+        \midrule
+        Calendário de $t + 1$ (opcional, \textbf{desativado por omissão}) & Dia da semana & $\sin(2\pi\, d/7)$, $\cos(2\pi\, d/7)$ & 2 & O padrão semanal difere entre dias úteis e fim de semana, mas ver a nota abaixo sobre 2020 \\
+        \midrule
+        Calendário de $t + 1$ (opcional, \textbf{desativado por omissão}) & Fim de semana & 1 se sábado ou domingo, 0 caso contrário & 1 & Contraste dia útil / fim de semana, com a mesma reserva \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Descrição das variáveis de entrada do modelo.}
+    \label{tab:variaveis}
+\end{table}
+
