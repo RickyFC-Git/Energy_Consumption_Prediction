@@ -1,0 +1,41 @@
+\chapter{Introdução}
+
+\section{Enquadramento}
+A gestão eficiente da energia é um dos principais desafios dos edifícios e campus inteligentes. Prever o consumo energético permite planear a utilização da energia, identificar padrões de utilização e antecipar os períodos de maior procura, o que ajuda a reduzir custos e desperdício. Os edifícios universitários são um caso interessante, porque o seu consumo depende de horários de atividade, de períodos letivos e de condições climatéricas, o que cria padrões diários, semanais e sazonais.
+
+As técnicas de aprendizagem automática, e em particular de aprendizagem profunda, permitem aprender estes padrões a partir de dados históricos e estimar o consumo futuro. Redes como o Multilayer Perceptron (MLP) e as redes recorrentes do tipo Long Short-Term Memory (LSTM) têm sido usadas com frequência na previsão de consumo de edifícios a curto prazo (Li et al., 2025). No entanto, como se mostra na revisão de literatura, muitos estudos não comparam os modelos com referências simples nem usam uma divisão cronológica dos dados, o que torna difícil saber quanto vale, na prática, o ganho destes modelos.
+
+Neste trabalho é usado o conjunto de dados públicos \textit{University campus buildings electrical and thermal demand and generation}, disponibilizado no repositório Zenodo no âmbito do projeto europeu E-LAND (E-LAND, 2022). Os dados incluem registos horários de consumo de eletricidade e de energia térmica de três edifícios da Universidade Valahia de Târgovişte (Roménia), ABR, C e ICSTM, em 2019 e 2020, e ainda registos de produção fotovoltaica, solar térmica e eólica.
+
+\section{Objetivos}
+O objetivo deste trabalho é desenvolver uma solução baseada em aprendizagem profunda capaz de prever o consumo elétrico de um edifício na hora seguinte, a partir dos seus dados históricos, e avaliar de que forma essa previsão pode apoiar a gestão energética. Para isso, pretende-se:
+
+\begin{enumerate}
+    \item analisar os padrões temporais do consumo e a qualidade dos dados;
+    \item preparar os dados e definir as variáveis de entrada sem usar informação futura;
+    \item desenvolver e comparar pelo menos dois modelos de aprendizagem profunda com modelos de referência simples;
+    \item analisar os erros de previsão e as limitações dos modelos;
+    \item desenvolver um protótipo que apresente as previsões e o desempenho dos modelos.
+\end{enumerate}
+
+O trabalho procura responder às seguintes questões:
+\begin{itemize}
+    \item Existem padrões diários, semanais ou sazonais no consumo energético?
+    \item Que variáveis temporais ajudam a explicar o consumo?
+    \item Que modelos apresentam melhor desempenho na previsão?
+    \item Em que períodos ocorrem os maiores erros de previsão?
+    \item Como pode a previsão apoiar a gestão energética de um edifício?
+\end{itemize}
+
+\section{Organização do relatório}
+\section{Organização do relatório}
+Para além desta introdução, o relatório está organizado nos seguintes capítulos:
+
+\begin{itemize}
+    \item \textbf{Capítulo~\ref{chap:revisao}} -- apresenta a revisão de literatura sobre a previsão do consumo de edifícios a curto prazo;
+    \item \textbf{Capítulo~\ref{chap:dados}} -- descreve o conjunto de dados, a análise exploratória e a preparação dos dados;
+    \item \textbf{Capítulo~\ref{chap:problema}} -- define o problema de previsão e as variáveis de entrada;
+    \item \textbf{Capítulo~\ref{chap:modelos}} -- descreve o desenvolvimento dos modelos de aprendizagem profunda e compara-os com os modelos de referência;
+    \item \textbf{Capítulo~\ref{chap:prototipo}} -- apresenta o protótipo funcional;
+    \item \textbf{Capítulo~\ref{chap:conclusoes}} -- resume as conclusões e as limitações do trabalho.
+\end{itemize}

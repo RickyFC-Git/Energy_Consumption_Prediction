@@ -1,4 +1,5 @@
 \chapter{Protótipo funcional}
+\label{chap:prototipo}
 
 \section{Funcionamento}
 O protótipo é uma aplicação Streamlit que prevê o consumo elétrico de um edifício na hora seguinte ($t+1$). Para cada previsão, o modelo recebe o consumo observado nas últimas 168 horas (até à hora $t$) e a hora do dia de $t+1$, codificada em seno e cosseno. A hora do dia é uma variável de calendário, conhecida antecipadamente, que não contém informação sobre o consumo futuro.
@@ -14,7 +15,6 @@ Cada previsão usa apenas informação disponível no instante $t$. Um teste aut
 
 \begin{table}[H]
     \centering
-    \caption{Desempenho no conjunto de teste do edifício ABR}
     \label{tab:resultados_teste}
     \begin{tabular}{lrrr}
         \toprule
@@ -27,6 +27,7 @@ Cada previsão usa apenas informação disponível no instante $t$. Um teste aut
         MLP & 3,542 & 4,823 & 0,895 \\
         \bottomrule
     \end{tabular}
+    \caption{Desempenho no conjunto de teste do edifício ABR}
 \end{table}
 
 A persistência é uma referência muito forte na previsão a 1 hora, porque o consumo do ABR tem uma autocorrelação de cerca de 0,97 com a hora anterior. Nenhum dos modelos de aprendizagem profunda a supera em MAE, mas ambos têm menor RMSE e maior R\textsuperscript{2}, ou seja, cometem menos erros grandes, embora o erro típico seja ligeiramente maior. O MLP tem o melhor RMSE e R\textsuperscript{2}, e o LSTM o MAE mais próximo da persistência.
