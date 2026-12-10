@@ -164,11 +164,11 @@ A lacuna mais clara é de protocolo e não de arquitetura: poucos estudos permit
 Este trabalho não propõe uma arquitetura nova. O contributo é aplicar um protocolo completo à previsão do consumo elétrico horário dos edifícios ABR, C e ICSTM do campus da Universidade Valahia de T\^{a}rgovi\c{s}te (Roménia), com os dados do projeto E-LAND (E-LAND, 2022):
 
 \begin{enumerate}
-  \item Previsão do consumo da hora seguinte, com pelo menos dois modelos de aprendizagem profunda comparados com dois baselines simples: a persistência (o consumo da hora anterior) e o consumo da mesma hora do dia anterior.
-  \item Divisão cronológica em treino, validação e teste, normalização ajustada só no treino e hiperparâmetros escolhidos só na validação.
-  \item Avaliação com MAE, RMSE e $R^2$, sem MAPE, porque a série do ICSTM tem horas com consumo nulo (Al Enany et al., 2026).
-  \item Análise dos erros por períodos, picos e sub ou sobrestimação, e comparação do custo computacional.
-  \item Quatro variáveis de entrada: a hora do dia em seno e cosseno, o consumo da hora anterior e o consumo da mesma hora do dia anterior. O dataset não tem meteorologia nem ocupação, e os estudos de Sadeghian Broujeny et al. (2023) e Amami et al. (2025) sugerem que o histórico e a hora captam a maior parte da informação. O consumo da semana anterior, importante em Bellahsen e Dagdougui (2021), foi testado mas não usado, porque melhorou o erro em apenas 1--5\%. As variáveis de calendário também não foram usadas.
+    \item Previsão do consumo da hora seguinte do edifício ABR, com dois modelos de aprendizagem profunda (MLP e LSTM) comparados com três referências simples: a persistência, a mesma hora do dia anterior e a mesma hora da semana anterior.
+    \item Divisão cronológica em treino, validação e teste, normalização ajustada sem dados do teste e hiperparâmetros escolhidos apenas na validação, com cada modelo treinado com 5 sementes.
+    \item Avaliação com MAE, RMSE e R\textsuperscript{2}, as métricas definidas no enunciado do projeto.
+    \item Análise dos erros por hora do dia, nos picos e na sobrestimação e subestimação, e comparação do custo computacional.
+    \item Entradas formadas pelo consumo das últimas 168 horas e pela hora do dia de $t+1$, em seno e cosseno. A janela de uma semana inclui o consumo da hora, do dia e da semana anteriores, que Bellahsen e Dagdougui (2021) identificam como os mais importantes. O dataset não tem meteorologia nem ocupação, e os estudos de Sadeghian Broujeny et al. (2023) e Amami et al. (2025) sugerem que o histórico e a hora captam a maior parte da informação.
 \end{enumerate}
 
 Os dados têm ainda uma mudança de regime em 2020: o consumo médio desce cerca de 27--29\% nos três edifícios, semelhante à relatada por Perakis et al. (2025). A divisão dos dados e a análise de erros têm de ter isto em conta.

@@ -10,8 +10,7 @@ Este repositório reúne:
 
 - a **análise exploratória e a preparação** dos dados de consumo e produção de energia;
 - o **treino e a avaliação** de dois modelos (MLP e LSTM), comparados com modelos de referência simples;
-- um **protótipo interativo** em Streamlit para visualizar as previsões e os erros;
-- o **relatório técnico** em LaTeX.
+- um **protótipo interativo** em Streamlit para visualizar as previsões e os erros.
 
 ---
 
@@ -62,10 +61,8 @@ Energy_Consumption_Prediction/
 │   └── part_4.3/                 # definição do problema de previsão
 ├── treino/
 │   ├── src/                      # scripts de treino e avaliação (MLP e LSTM)
-│   └── resultados/               # modelos, scalers, métricas, previsões e gráficos de cada modelo
+│   └── resultados/               # modelos, métricas, previsões e gráficos de cada modelo
 ├── prototipo/                    # aplicação Streamlit (secção 5 do enunciado)
-├── relatorio/                    # relatório técnico em LaTeX (UBIMain.tex)
-│   └── scripts/prisma.py         # gera o diagrama PRISMA da revisão de literatura
 └── Projeto PCEEAGI.pdf           # enunciado do projeto
 ```
 
@@ -76,8 +73,8 @@ Energy_Consumption_Prediction/
 | Análise exploratória | 4.1 | Qualidade dos dados, distribuição, evolução temporal, padrões diários, semanais e sazonais, autocorrelação |
 | Preparação dos dados | 4.2 | Verificação da ordem e periodicidade, tratamento de zeros, identificação de valores atípicos (assinalados, não removidos) |
 | Definição do problema | 4.3 | Alvo $y_{t+1}$; entradas: consumo das últimas 168 h e hora do dia de $t+1$ em seno e cosseno; teste automático de ausência de fuga de informação |
-| Modelos | 4.4 | MLP (2 camadas densas, 64 e 32) e LSTM (2 camadas de 64 unidades); referências: persistência, mesma hora do dia anterior e da semana anterior |
-| Protocolo experimental | 4.5 | Divisão cronológica 70/15/15; normalização ajustada só no treino; paragem antecipada na validação; teste usado só na avaliação final |
+| Modelos | 4.4 | MLP (2 camadas densas, 128 e 64) e LSTM (2 camadas de 64 unidades), com hiperparâmetros escolhidos na validação; referências: persistência, mesma hora do dia anterior e da semana anterior |
+| Protocolo experimental | 4.5 | Divisão cronológica 70/15/15; normalização ajustada só nos dados de treino; paragem antecipada na validação; modelo final treinado de novo em treino + validação; 5 sementes; teste usado só na avaliação final |
 | Avaliação | 4.6 | MAE, RMSE e R², erros nos picos, sobrestimação e subestimação, períodos com maior erro |
 
 Divisão cronológica das amostras do edifício ABR:
@@ -90,21 +87,20 @@ Divisão cronológica das amostras do edifício ABR:
 
 ## Resultados
 
-Desempenho no conjunto de teste do edifício ABR:
-
-> **A atualizar:** estes números são os da versão antiga (notebooks, semente 42). Os resultados finais são os de
-> `treino/resultados/`, depois de correr os scripts de treino.
+Desempenho no conjunto de teste do edifício ABR (nos modelos, média ± desvio padrão em 5 sementes):
 
 | Modelo | MAE (kWh) | RMSE (kWh) | R² |
 |---|---:|---:|---:|
 | Persistência (hora anterior) | 3,225 | 5,851 | 0,846 |
 | Mesma hora do dia anterior | 5,170 | 10,328 | 0,519 |
 | Mesma hora da semana anterior | 5,860 | 9,354 | 0,606 |
-| LSTM (168 h) | 3,254 | 5,313 | 0,873 |
-| MLP (168 h) | 3,542 | 4,823 | 0,895 |
+| **MLP (168 h)** | **2,810 ± 0,095** | **4,206 ± 0,133** | **0,920 ± 0,005** |
+| LSTM (168 h) | 3,286 ± 0,158 | 5,171 ± 0,264 | 0,879 ± 0,012 |
 
-Nenhum dos modelos supera a persistência em MAE, mas ambos reduzem o RMSE e aumentam o R², ou seja, cometem menos erros
-grandes. A análise completa está no relatório técnico.
+O MLP supera as três referências em todas as métricas e em todas as sementes: reduz o MAE em 13% e o RMSE em 28% em
+relação à persistência. A LSTM tem um MAE praticamente igual ao da persistência, mas reduz o RMSE em 12%, e é muito mais
+pesada (cerca de 426 s de treino, contra 6,5 s do MLP). Os maiores erros concentram-se nas manhãs (8h e 9h) de
+outubro de 2020, quando o consumo sobe com o início da atividade.
 
 ## Reprodução
 
@@ -186,6 +182,9 @@ C e ICSTM e mostra a previsão para a hora seguinte, o consumo observado contra 
 modelos de referência (*baselines*) e os períodos com erro elevado. A inferência é feita em NumPy: **não precisa de
 PyTorch nem de TensorFlow**.
 
+> **Nota:** os modelos incluídos no protótipo ainda são os da versão anterior (notebooks, semente 42). Os modelos
+> finais de `treino/resultados/` ainda não foram exportados para o protótipo.
+
 ### Executar
 
 ```bash
@@ -234,7 +233,7 @@ python -m pytest tests -q        # ou: python tests/test_nucleo.py
 Para um tipo de rede novo (1D-CNN, GRU...), acrescentar a função de inferência em `modelos.py` (uma função `*_forward`
 e um ramo em `Modelo.prever`).
 
-### Modelos incluídos
+### Modelos incluídos (versão anterior)
 
 | Modelo | Edifício | Validação da exportação | Teste (MAE / RMSE / R²) |
 |---|---|---|---|
@@ -253,30 +252,17 @@ e um ramo em `Modelo.prever`).
 
 ---
 
-## Relatório técnico
-
-O relatório está em `relatorio/UBIMain.tex` e usa a classe `UBIReport`. Deve ser compilado com LuaLaTeX e Biber, por
-exemplo com:
-
-```bash
-cd relatorio
-latexmk -lualatex UBIMain.tex
-```
-
-No VS Code (extensão LaTeX Workshop), usar a receita **latexmk (lualatex)**. Os ficheiros gerados na compilação
-(`.aux`, `.log`, `.bbl`, `UBIMain.pdf`, etc.) estão no `.gitignore`.
-
 ## Limitações
 
 - Só existem modelos treinados para o edifício ABR; a aplicação suporta o C e o ICSTM, mas faltam os modelos.
 - A previsão é feita apenas a 1 hora.
-- O conjunto de dados não inclui meteorologia nem ocupação.
+- O conjunto de dados não inclui meteorologia nem ocupação, por isso os modelos não antecipam dias de atividade anormal.
 - O consumo muda de comportamento entre 2019 e 2020, e a validação e o teste estão ambos em 2020.
-- A LSTM atingiu o melhor erro de validação na primeira época, o que indica sobreajuste nas épocas seguintes.
+- Os dois modelos subestimam mais de metade das horas de pico de consumo.
 
 ## Autores
 
-| Nome | Número | 
+| Nome | Número |
 |---|---|
 | Adriana Abreu | 53672 |
 | Elif Koken | 59274 |
