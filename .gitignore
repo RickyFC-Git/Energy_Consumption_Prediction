@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # ---- LaTeX: ficheiros auxiliares ----
 *.aux
 *.log
@@ -44,3 +45,13 @@
 .DS_Store
 Thumbs.db
 *~
+=======
+UBIMain.log
+UBIMain.aux
+UBIMain.lof
+UBIMain.out
+UBIMain.bcf
+UBIMain.bbl-SAVE-ERROR
+UBIMain.synctex.gz
+UBIMain.toc
+>>>>>>> Stashed changes
