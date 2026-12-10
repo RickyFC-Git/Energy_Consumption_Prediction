@@ -2,4 +2,12 @@
 Nesta seção, apresentamos a definição do problema de previsão de consumo de energia elétrica, estabelecendo os objetivos e as métricas de avaliação do modelo para o edifício ABR. A seguir, detalhamos a definição do problema, os objetivos e as métricas utilizadas para avaliar o desempenho do modelo.
 
 \section{Variável Alvo}
-A variável alvo do problema é a previsão do consumo de energia elétrica do edifício ABR hora a hora. A sua unidade é KWh (quilowatt-hora) e o objetivo é prever o consumo futuro com base em dados históricos e variáveis explicativas, como temperatura, umidade, hora do dia, dia da semana, entre outros fatores que possam influenciar o consumo.
+A variável alvo do problema é a previsão do consumo de energia elétrica do edifício ABR hora a hora. A sua unidade é KWh (quilowatt-hora). A sua escala, durante o treino, o alvo é normalizado (média e desvio-padrão calculados apenas no conjunto de treino, secção 4.5), para facilitar a aprendizagem da rede. As previsões são depois convertidas de volta para kWh, e todas as métricas (MAE, RMSE, R²) e gráficos são calculados nessa unidade original, para que os erros tenham interpretação física e sejam comparáveis entre modelos e baselines. métricas (MAE, RMSE, R²) e gráficos são calculados em kWh, depois de reverter a normalização.
+
+\section{Horizonte de Previsão}
+
+\begin{itemize}
+  \item \textbf{Horizonte ($H$):} 1 hora (previsão de um passo, \textit{one-step-ahead}, direta e não recursiva): em cada instante $t$ faz-se uma única previsão, para a hora $t+1$.
+  \item \textbf{Frequência de previsão:} de hora a hora. A cada nova medição $y_t$ a janela avança uma hora e produz-se nova previsão (esquema de janela deslizante, com $y_{t+1}$ real usado apenas para avaliar, nunca para prever).
+  \item O código aceita $H > 1$ apenas para facilitar a extensão a horizontes superiores prevista no enunciado. \textbf{Todos os resultados obrigatórios usam $H = 1$.}
+\end{itemize}
