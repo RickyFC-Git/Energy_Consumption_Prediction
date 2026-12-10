@@ -5,43 +5,44 @@
 \section{Descrição do Dataset}
 O nosso dataset consiste em registos de consumo de eletricidade e de energia térmica para diferentes edifícios universitários, designadamente ABR, C e ICSTM, relativos aos anos de 2019 e 2020 e ficheiros relativos à produção de energia através de instalações 
 fotovoltaicas, energia solar térmica e uma pequena instalação eólica. 
-Aqui em baixo apresentamos a estrutura do dataset, nos dada onde vemos uma separação entre produção e consumo, onde no consumo temos os efícios divi
-\begin{verbatim}
-UVTgv_OD/
-├── demand/
-│   ├── UVTgv_elec_demand_building_ABR_2019.csv
-│   ├── UVTgv_elec_demand_building_ABR_2020.csv
-│   ├── UVTgv_elec_demand_building_C_2019.csv
-│   ├── UVTgv_elec_demand_building_C_2020.csv
-│   ├── UVTgv_elec_demand_building_ICSTM_2019.csv
-│   ├── UVTgv_elec_demand_building_ICSTM_2020.csv
-│   ├── UVTgv_heat_demand_building_ABR_2019.csv
-│   ├── UVTgv_heat_demand_building_ABR_2020.csv
-│   ├── UVTgv_heat_demand_building_C_2019.csv
-│   ├── UVTgv_heat_demand_building_C_2020.csv
-│   ├── UVTgv_heat_demand_building_ICSTM_2019.csv
-│   └── UVTgv_heat_demand_building_ICSTM_2020.csv
-└── production/
-    ├── PV_01.csv
-    ├── PV_02.csv
-    ├── PV_rooftop_1337_specannualyield.csv    
-    ├── Solar_Thermal.csv
-    └── Wind.csv
-\end{verbatim}
-Os dados de produção são todos do ano 2019 e os dados de consumo t. Cada ficheiro tem 8760 registos horários, correspondentes a cada hora do ano.
+A estrutura dos ficheiros originais, tal como são disponibilizados no Zenodo, está apresentada abaixo. Os dados estão separados em consumo (\texttt{demand}), com um ficheiro por edifício, tipo de energia e ano, e produção (\texttt{production}), com um ficheiro por instalação.
 
-Cada ano tem 8760 registos horários. Como 2020 é bissexto mas também só tem 8760 registos, considerou-se que o dia 29 de fevereiro não está incluído, para que os dois anos tenham 365 dias e sejam comparáveis. As datas foram reconstruídas a partir de 1 de janeiro às 00:00 de cada ano, como indica a documentação do dataset.
+\dirtree{%
+.1 UVTgv\_OD/.
+.2 demand/.
+.3 UVTgv\_elec\_demand\_building\_ABR\_2019.csv.
+.3 UVTgv\_elec\_demand\_building\_ABR\_2020.csv.
+.3 UVTgv\_elec\_demand\_building\_C\_2019.csv.
+.3 UVTgv\_elec\_demand\_building\_C\_2020.csv.
+.3 UVTgv\_elec\_demand\_building\_ICSTM\_2019.csv.
+.3 UVTgv\_elec\_demand\_building\_ICSTM\_2020.csv.
+.3 UVTgv\_heat\_demand\_building\_ABR\_2019.csv.
+.3 UVTgv\_heat\_demand\_building\_ABR\_2020.csv.
+.3 UVTgv\_heat\_demand\_building\_C\_2019.csv.
+.3 UVTgv\_heat\_demand\_building\_C\_2020.csv.
+.3 UVTgv\_heat\_demand\_building\_ICSTM\_2019.csv.
+.3 UVTgv\_heat\_demand\_building\_ICSTM\_2020.csv.
+.2 production/.
+.3 PV\_01.csv.
+.3 PV\_02.csv.
+.3 PV\_rooftop\_1337\_specannualyield.csv.
+.3 Solar\_Thermal.csv.
+.3 Wind.csv.
+}
+
+\medskip
+Os dados de consumo são de 2019 e 2020, os de produção fotovoltaica são de 2019 e os de produção solar térmica e eólica são de 2021. Cada ficheiro anual tem 8760 registos horários, um por cada hora do ano, e não inclui a data nem a hora. Como 2020 é bissexto mas também só tem 8760 registos, considerou-se que o dia 29 de fevereiro não está incluído, para que os dois anos tenham 365 dias e sejam comparáveis. As datas foram reconstruídas a partir de 1 de janeiro às 00:00 de cada ano, como indica a documentação do dataset.
 Para analisarmos estes ficheiros, foram agrupados para efeitos analíticos os csv da seguinte forma:
 
 \begin{itemize}
     \item \textbf{Consumo elétrico:} foram agrupados os seis ficheiros em três csvs que representam os três edifícios, contendo cada um duas colunas representando os anos (2019 e 2020)
-    \item \textbf{Consumo térmico:} tem a mesma extrutura que o consumo elétrico
+    \item \textbf{Consumo térmico:} tem a mesma estrutura que o consumo elétrico
     \item \textbf{Produção Fotovoltaica:} os três csvs que representam cada um parque de produção foram agrupados representando cada coluna os parques de produção
     \item \textbf{Produção solar:} manteve-se apenas o csv deste tipo de produção
-    \item \textbf{Produção éolica:} manteve-se também apenas o csv deste tipo de produção
+    \item \textbf{Produção eólica:} manteve-se também apenas o csv deste tipo de produção
 \end{itemize}
 
-Estes foram  individualmente em notebooks para conseguirmos perceber melhor como cada grupo funcionava e podermos no final escolher qual o edifíciom,o tipo de consumo e de produção mais interessante para avançar. 
+Cada grupo foi analisado individualmente num notebook, para perceber melhor o comportamento de cada tipo de energia e, no final, escolher o edifício e o tipo de consumo mais adequados para a previsão.
 
 \section{Consumo Elétrico}
 Os dados de consumo elétrico não têm valores em falta nem registos duplicados. Contudo, o edifício ICSTM tem muitas horas com consumo igual a zero, sobretudo em 2020 (652 horas, cerca de 7,4\% do ano).
@@ -92,29 +93,39 @@ Na Figura~\ref{fig:elec_estacao}, pode-se ver que, no C, o consumo é maior no i
 
 Com base nesta análise, \textbf{escolheu-se o edifício ABR para a previsão do consumo elétrico}, por ser o edifício com maior consumo, não ter horas com consumo nulo e ter a relação mais forte com o consumo da hora anterior.
 
+\subsection{Preparação dos dados do edifício ABR}
+\label{sec:preparacao_abr}
+Os registos do ABR estão ordenados por data, sem datas repetidas e com intervalos de 1 hora entre 1 de janeiro de 2019 e 31 de dezembro de 2020, num total de 17\,520 registos. O ABR não tem valores em falta nem horas com consumo nulo, pelo que não foi necessária qualquer interpolação. Nos outros dois edifícios, só o ICSTM precisou de tratamento: as sequências de zeros até 3 horas foram interpoladas (248 horas) e as mais longas foram mantidas e assinaladas (421 horas), por poderem corresponder a paragens reais do edifício.
+
+Consideraram-se atípicos os valores a mais de 3 desvios padrão da média do consumo da mesma hora e dia da semana, em cada ano. No ABR foram identificadas 112 horas atípicas em 2019 (1,3\%), todas em dezembro, e 17 em 2020 (0,2\%), 12 delas em outubro. Estes valores foram assinalados, mas mantidos, por poderem corresponder a consumo real.
+
+As variáveis temporais usadas pelos modelos (hora do dia em seno e cosseno) são descritas no Capítulo~\ref{chap:problema}.
+
 \section{Consumo Térmico}
-Neste grupo novamente não temos valores em falta e temos em todos os edifícios o mesmo número de registos iguais a zero o que assumimos que equivale aos meses de verão onde os aquecedores não são necessários.
+Tal como no consumo elétrico, os dados de consumo térmico não têm valores em falta. Os três edifícios têm o mesmo número de horas com consumo nulo (744), que correspondem todas a julho de 2019, um mês sem aquecimento. Em 2020 não há horas com consumo nulo.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.7\textwidth]{Figures/Theme/consumo_termico_mensal.png}
-    \caption{Consumo térmico mensal}
-    \label{fig:histograma}
+    \caption{Evolução do consumo térmico ao longo do ano, em 2019 e 2020 (média móvel de 7 dias)}
+    \label{fig:termico_evolucao}
 \end{figure}
 
-Nos padrões podemos observar que o ABR é o edifício com maior consumo e pode-se notar que existe um pico da meia noite até às seis da manhã que são as horas de maior frio. Também nota-se um padrão na diferença dos fins de semana para os dias de semana, isto deve-se ao facto de a maior parte da comunidade universitária frequentar estes estabelecimentos durante a semana e não aos fins de semana.
+Na Figura~\ref{fig:termico_evolucao}, pode-se ver que o consumo térmico é muito alto entre novembro e março e quase nulo entre maio e outubro, com um comportamento muito semelhante nos dois anos.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Figures/Theme/padroes_termico.png}
-    \caption{Padrões do consumo térmico}
-    \label{fig:histograma}
+    \caption{Padrões do consumo térmico: perfil diário, perfil semanal e mapa de calor por hora e mês}
+    \label{fig:termico_padroes}
 \end{figure}
+
+Na Figura~\ref{fig:termico_padroes}, pode-se ver que o ABR é o edifício com maior consumo térmico. O consumo sobe durante a madrugada e atinge o máximo entre as 5h e as 6h, antes do início da atividade, e depois desce ao longo do dia. Os dias úteis têm mais consumo do que os fins de semana, o que se explica por a maior parte da comunidade universitária frequentar os edifícios durante a semana.
 
 Em suma, este grupo tem maiores valores em alturas de inverno e menores, quase 0 em alturas de verão. O edifício que utiliza mais desta energia é o ABR e o que utiliza menos é o ICSTM. 
 
 \section{Produção Fotovoltaica}
-Este grupo houve alguns problemas relativamente aos passados, sendo que foram identificados em valores inconsistentes 89 valores. Estes indicam produção noturnanoturna, todos na série do parque 2 (\texttt{pv\_02}), às 5h, entre abril e agosto. Por serem valores muito baixos e compatíveis com o nascer do sol nos meses de verão, foram mantidos.
+Ao contrário dos grupos anteriores, foram identificados 89 valores inconsistentes neste grupo. Estes indicam produção noturna, todos na série do parque 2 (\texttt{pv\_02}), às 5h, entre abril e agosto. Por serem valores muito baixos e compatíveis com o nascer do sol nos meses de verão, foram mantidos.
 
 Os ficheiros \texttt{PV\_01.csv}, \texttt{PV\_02.csv} e \texttt{PV\_rooftop\_1337\_specannualyield.csv} foram juntos numa só tabela, com uma coluna por parque (\texttt{pv\_01}, \texttt{pv\_02} e \texttt{pv\_roof}). Cada série tem 8760 registos horários de 2019, em kWh por kWp instalado, sem valores em falta, negativos ou superiores a 1.
 
@@ -143,7 +154,7 @@ Na Figura~\ref{fig:pv_hora}, pode-se ver que a produção se concentra entre as 
     \label{fig:pv_mes}
 \end{figure}
 
-Na Figura~\ref{fig:pv_mes}, pode-se ver que a produção é maior nos meses de verão. Não há um padrão semanal com significado, já que a produção depende da radiação solar e não do dia da semana.
+Na Figura~\ref{fig:pv_mes}, pode-se ver que a produção é maior entre abril e outubro, e não só nos meses de verão, e muito menor entre novembro e fevereiro. Não há um padrão semanal com significado, já que a produção depende da radiação solar e não do dia da semana.
 
 Os valores atípicos foram identificados com o z-score modificado (baseado na mediana e no desvio absoluto mediano), com limiar de 3,5, excluindo as horas sem produção. Foram usados três métodos: a comparação com os registos da mesma hora e do mesmo mês, a comparação entre parques e a comparação dos totais diários com os restantes dias do mesmo mês. Da análise individual dos casos sinalizados, foram identificados 31 registos em que \texttt{pv\_01} e \texttt{pv\_roof} tinham produção nula entre as 10h e as 14h, enquanto \texttt{pv\_02} tinha produção normal. Estes registos foram considerados falhas de registo e estimados a partir de \texttt{pv\_02}, multiplicado pela razão típica entre os parques para a mesma hora e mês.
 
@@ -171,8 +182,15 @@ O ficheiro \texttt{Wind.csv} contém 8760 registos horários do fator de capacid
     \label{fig:eolica}
 \end{figure}
 
-Na Figura~\ref{fig:eolica}, pode-se ver que, ao contrário do consumo dos edifícios, a produção eólica não segue um padrão regular e é sobretudo determinada pelas condições meteorológicas. Pelo critério dos 3 desvios padrão em relação à média da mesma hora e do mesmo mês, foram identificadas 280 horas atípicas (3,2\%), correspondentes a rajadas. Estas horas foram mantidas, tal como os zeros, por corresponderem a produção real.
+Na Figura~\ref{fig:eolica}, pode-se ver que a produção eólica, embora baixa e muito dependente das condições meteorológicas, tem um padrão sazonal e diário: é maior na primavera (com o máximo em abril) e menor no verão (julho e agosto), e ao longo do dia é maior entre as 10h e as 17h, sobretudo na primavera. Pelo critério dos 3 desvios padrão em relação à média da mesma hora e do mesmo mês, foram identificadas 280 horas atípicas (3,2\%), correspondentes a rajadas. Estas horas foram mantidas, tal como os zeros, por corresponderem a produção real.
 
 \section{Conclusão da escolha de edifício e tipo de consumo}
-Após a análise exploratória, concluiu-se que o edifício ABR e o consumo elétrico são os dados mais interessantes para trabalhar, visto serem dados com gráficos que captam mais a atenção através dos seus resultados. 
+Após a análise exploratória, escolheu-se o consumo elétrico do edifício ABR para a previsão, pelas seguintes razões:
+\begin{itemize}
+    \item tem dois anos completos de registos horários (2019 e 2020), enquanto a produção só tem um ano;
+    \item não tem valores em falta nem horas com consumo nulo, ao contrário do ICSTM, e é o edifício com maior consumo;
+    \item tem uma autocorrelação muito forte com a hora anterior (cerca de 0,97) e com a mesma hora do dia anterior, o que mostra que o histórico do consumo contém informação útil para prever a hora seguinte;
+    \item tem um padrão diário claro, com o máximo entre as 10h e as 11h.
+\end{itemize}
+O consumo térmico foi posto de parte por ser quase nulo durante metade do ano, e a produção por só ter um ano de dados e depender sobretudo das condições meteorológicas, que não fazem parte do dataset.
 

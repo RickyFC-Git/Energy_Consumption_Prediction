@@ -59,8 +59,8 @@ Energy_Consumption_Prediction/
 │   ├── UVTgv_OD/production/        # produção (fotovoltaica, solar térmica, eólica)
 │   └── final/                      # dados preparados (saída da secção 4.2), ex.: electrical_demand.csv
 ├── notebooks/
-│   ├── part_4.1/                   # análise exploratória e preparação dos dados (um notebook por tipo de energia)
-│   └── part_4.3/                   # definição do problema de previsão
+│   ├── eda/                        # análise exploratória e preparação dos dados (um notebook por tipo de energia)
+│   └── problema/                   # definição do problema de previsão
 ├── treino/
 │   ├── src/                        # scripts de treino e avaliação (MLP e LSTM)
 │   └── resultados/                 # modelos, métricas, previsões e gráficos de cada modelo
@@ -123,10 +123,10 @@ O mesmo ambiente serve para todas as partes do projeto.
 
 ### Análise e preparação dos dados (notebooks)
 
-1. `notebooks/part_4.1/Eletrical_Demand_EDA.ipynb` — análise exploratória e preparação do consumo elétrico; gera
+1. `notebooks/eda/Eletrical_Demand_EDA.ipynb` — análise exploratória e preparação do consumo elétrico; gera
    `dataset/final/electrical_demand.csv`.
-2. `notebooks/part_4.1/*.ipynb` (restantes) — análise exploratória dos outros tipos de energia (opcional para a previsão).
-3. `notebooks/part_4.3/4.3_Problem_Definition.ipynb` — construção das amostras e verificação da ausência de fuga de informação.
+2. `notebooks/eda/*.ipynb` (restantes) — análise exploratória dos outros tipos de energia (opcional para a previsão).
+3. `notebooks/problema/4.3_Problem_Definition.ipynb` — construção das amostras e verificação da ausência de fuga de informação.
 
 Os notebooks procuram a pasta `dataset/` a partir da pasta onde são abertos, por isso devem ser executados dentro do
 repositório.

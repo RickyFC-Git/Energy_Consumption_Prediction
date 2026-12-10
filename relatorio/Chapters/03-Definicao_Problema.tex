@@ -1,14 +1,14 @@
 \chapter{Definição do problema de previsão}
 \label{chap:problema}
 
-Nesta secção, apresentamos a definição do problema de previsão de consumo de energia elétrica, estabelecendo os objetivos e as métricas de avaliação do modelo para o edifício ABR. A seguir, detalhamos a definição do problema, os objetivos e as métricas utilizadas para avaliar o desempenho do modelo.
+Neste capítulo define-se o problema de previsão do consumo elétrico do edifício ABR: a variável alvo, o horizonte de previsão, as variáveis de entrada, o conjunto de informação disponível em cada instante e as métricas de avaliação.
 
 \section{Variável Alvo}
 \begin{itemize}
   \item \textbf{Alvo:} $y_{t+1}$, o consumo horário de eletricidade do edifício na hora $t+1$.
   \item \textbf{Unidade:} kWh por hora (equivalente a kW médios na hora).
-  \item \textbf{Escala:} durante o treino, o alvo é normalizado (média e desvio-padrão calculados apenas no conjunto de treino, secção~4.5), para facilitar a aprendizagem da rede. As previsões são depois convertidas de volta para kWh, e todas as métricas (MAE, RMSE, $R^2$) e gráficos são calculados nessa unidade original, para que os erros tenham interpretação física e sejam comparáveis entre modelos e \textit{baselines}.
-  \item \textbf{Série usada:} a coluna \texttt{consumo} produzida na secção~4.2, isto é, o consumo original com as sequências curtas de zeros (até 3\,h) interpoladas. Os valores atípicos foram assinalados mas mantidos, porque correspondem a consumo real que o modelo deve aprender a antecipar.
+  \item \textbf{Escala:} durante o treino, o alvo é normalizado (média e desvio-padrão calculados apenas no conjunto de treino, ou de treino e validação no modelo final, ver Secção~\ref{sec:divisao}), para facilitar a aprendizagem da rede. As previsões são depois convertidas de volta para kWh, e todas as métricas (MAE, RMSE, $R^2$) e gráficos são calculados nessa unidade original, para que os erros tenham interpretação física e sejam comparáveis entre modelos e \textit{baselines}.
+  \item \textbf{Série usada:} a coluna \texttt{consumo} produzida na preparação dos dados (Secção~\ref{sec:preparacao_abr}). No ABR não há valores em falta nem horas com consumo nulo, pelo que é igual ao consumo original. Os valores atípicos foram assinalados mas mantidos, porque correspondem a consumo real que o modelo deve aprender a antecipar.
 \end{itemize}
 
 \section{Horizonte de Previsão}
@@ -21,6 +21,8 @@ Nesta secção, apresentamos a definição do problema de previsão de consumo d
 
 \section{Variáveis de Entrada}
 
+A Tabela~\ref{tab:variaveis} descreve as variáveis de entrada consideradas e a justificação de cada uma.
+
 \begin{table}[htbp]
     \centering
     \footnotesize % Reduz o tamanho da fonte (podes usar \scriptsize se quiseres ainda mais pequena)
@@ -30,11 +32,11 @@ Nesta secção, apresentamos a definição do problema de previsão de consumo d
         \toprule
         \textbf{Grupo} & \textbf{Variável} & \textbf{Definição} & \textbf{Dim.} & \textbf{Justificação} \\
         \midrule
-        Histórico & Janela de consumo & $y_{t-L+1}, \dots, y_t$ (kWh) & $L$ & Na análise exploratória (4.1) o consumo tem autocorrelação muito alta com a hora anterior (0,92 a 0,97 em ABR e C) e com a mesma hora do dia anterior (0,65 a 0,87), e há ciclo semanal. Uma janela de 24 h cobre o ciclo diário e uma de 168 h cobre também o semanal \\
+        Histórico & Janela de consumo & $y_{t-L+1}, \dots, y_t$ (kWh) & $L$ & Na análise exploratória (Capítulo~\ref{chap:dados}) o consumo tem autocorrelação muito alta com a hora anterior (0,92 a 0,97 em ABR e C) e com a mesma hora do dia anterior (0,65 a 0,87), e há ciclo semanal. Uma janela de 24 h cobre o ciclo diário e uma de 168 h cobre também o semanal \\
         \midrule
         Calendário de $t + 1$ & Hora do dia & $\sin(2\pi\, h/24)$, $\cos(2\pi\, h/24)$ & 2 & O perfil diário é claro e diferente em cada edifício (picos às 10--11 h no ABR, 21--22 h no C, 6--14 h no ICSTM). A codificação cíclica faz com que as 23 h e as 0 h fiquem próximas \\
         \midrule
-        Calendário de $t + 1$ (opcional, \textbf{desativado por omissão}) & Dia da semana & $\sin(2\pi\, d/7)$, $\cos(2\pi\, d/7)$ & 2 & O padrão semanal difere entre dias úteis e fim de semana, mas ver a nota abaixo sobre 2020 \\
+        Calendário de $t + 1$ (opcional, \textbf{desativado por omissão}) & Dia da semana & $\sin(2\pi\, d/7)$, $\cos(2\pi\, d/7)$ & 2 & O padrão semanal difere entre dias úteis e fim de semana, mas ver a nota sobre 2020 a seguir à tabela \\
         \midrule
         Calendário de $t + 1$ (opcional, \textbf{desativado por omissão}) & Fim de semana & 1 se sábado ou domingo, 0 caso contrário & 1 & Contraste dia útil / fim de semana, com a mesma reserva \\
         \bottomrule
@@ -43,11 +45,13 @@ Nesta secção, apresentamos a definição do problema de previsão de consumo d
     \label{tab:variaveis}
 \end{table}
 
+\textbf{Nota sobre o dia da semana em 2020.} As variáveis de dia da semana e de fim de semana não são usadas. Ao comparar o ciclo semanal do consumo com o calendário, o desfasamento entre os dois é constante em 2019 (um dia), mas varia ao longo de 2020 (três dias no primeiro trimestre, dois no segundo e no terceiro e um no quarto). Assim, em 2020 o dia da semana calculado a partir das datas reconstruídas não corresponde de forma estável ao ciclo semanal do consumo, e usá-lo como entrada daria ao modelo uma informação enganadora. O ciclo semanal é captado pela janela de 168 horas de consumo.
+
 \clearpage
 
 \section{Conjunto de informação disponível em cada instante}
 
-O conjunto de informação $\mathcal{I}_t$ define o que o modelo pode ``saber'' quando prevê $y_{t+1}$. Tudo o que não pertence a $\mathcal{I}_t$ está proibido como entrada, mesmo que exista no ficheiro.
+O conjunto de informação $\mathcal{I}_t$ define o que o modelo pode ``saber'' quando prevê $y_{t+1}$. Tudo o que não pertence a $\mathcal{I}_t$ está proibido como entrada, mesmo que exista no ficheiro (Tabela~\ref{tab:conjunto_informacao}).
 
 \begin{table}[htbp]
     \centering
@@ -66,14 +70,24 @@ O conjunto de informação $\mathcal{I}_t$ define o que o modelo pode ``saber'' 
         \midrule
         \textbf{Não} & Valores de calendário calculados a partir do alvo (ex.: média do consumo nesta hora e dia da semana) & \textbf{Não} & Usam o consumo do próprio instante a prever e de instantes futuros \\
         \midrule
-        \textbf{Não} & Colunas \texttt{atipico}, \texttt{zero\_longo} e \texttt{consumo\_original} guardadas em 4.2 & \textbf{Não} & Foram calculadas com o ano completo (média e desvio-padrão por hora e dia da semana, comprimento total das sequências de zeros), portanto incluem informação futura. Servem \textbf{só} para a análise de erros \\
+        \textbf{Não} & Colunas \texttt{atipico}, \texttt{zero\_longo} e \texttt{consumo\_original} guardadas na preparação dos dados & \textbf{Não} & Foram calculadas com o ano completo (média e desvio-padrão por hora e dia da semana, comprimento total das sequências de zeros), portanto incluem informação futura. Servem \textbf{só} para a análise de erros \\
         \midrule
-        \textbf{Não} & Estatísticas de normalização calculadas em validação ou teste & \textbf{Não} & O \textit{scaler} é ajustado apenas ao treino (secção 4.5) \\
+        \textbf{Não} & Estatísticas de normalização calculadas em validação ou teste & \textbf{Não} & O \textit{scaler} é ajustado apenas ao treino, ou ao treino e validação no modelo final (Secção~\ref{sec:divisao}) \\
         \midrule
-        \textbf{---} & Meteorologia, ocupação, horários letivos & \textbf{Não existe no dataset} & Limitação a discutir na secção 4.7 \\
+        \textbf{---} & Meteorologia, ocupação, horários letivos & \textbf{Não existe no dataset} & Limitação discutida no Capítulo~\ref{chap:interpretacao} \\
         \bottomrule
     \end{tabularx}
     \caption{Elementos permitidos e proibidos no conjunto de informação $\mathcal{I}_t$.}
     \label{tab:conjunto_informacao}
 \end{table}
+
+\section{Métricas de avaliação}
+\label{sec:metricas}
+Os modelos são avaliados com as métricas pedidas no enunciado, calculadas em kWh sobre as $n$ horas de cada conjunto, em que $y_i$ é o consumo observado, $\hat{y}_i$ o previsto e $\bar{y}$ a média do consumo observado:
+\begin{itemize}
+  \item \textbf{MAE} (erro absoluto médio): $\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|$, o erro típico de uma previsão;
+  \item \textbf{RMSE} (raiz do erro quadrático médio): $\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}$, que penaliza mais os erros grandes;
+  \item \textbf{R\textsuperscript{2}} (coeficiente de determinação): $1-\sum_{i}(y_i-\hat{y}_i)^2/\sum_{i}(y_i-\bar{y})^2$, a proporção da variância do consumo explicada pelo modelo.
+\end{itemize}
+Como o R\textsuperscript{2} depende da variância do consumo em cada período, não é comparável entre a validação e o teste. Para comparar períodos usa-se a redução do MAE em relação à persistência, isto é, $1 - \mathrm{MAE}_{m}/\mathrm{MAE}_{p}$, em que $m$ é o modelo e $p$ a persistência.
 

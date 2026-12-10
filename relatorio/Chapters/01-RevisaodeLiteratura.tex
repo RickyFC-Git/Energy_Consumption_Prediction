@@ -29,12 +29,11 @@ Cada artigo foi registado numa ficha comum, com o problema e o dataset, o horizo
 \section{Caracterização dos estudos}
 \label{subsec:caracterizacao}
 
-Dos 23 estudos experimentais, só 4 comparam os modelos com um baseline simples, 10 declaram uma divisão cronológica dos dados e 6 deixam claro que preveem o passo seguinte (Tabela~\ref{tab:estudos}). A maioria trata consumo elétrico de edifícios ou campus universitários, mas há exceções: Sim et al. (2022) preveem consumo de gás e Cordeiro-Costas et al. (2023) estudam uma habitação unifamiliar. Ambos foram mantidos pelo contributo metodológico: o primeiro pela seleção de variáveis de entrada e o segundo pela comparação entre modelos de aprendizagem automática e profunda com variáveis temporais cíclicas. A resolução vai de 5~min a 1~dia e o horizonte vai do passo seguinte a 72~h, pelo que os erros de artigos diferentes não são diretamente comparáveis. Li et al. (2025) é uma revisão qualitativa, sem método de pesquisa descrito, e serve apenas de enquadramento.
+Dos 23 estudos experimentais, só 4 comparam os modelos com um baseline simples, 10 declaram uma divisão cronológica dos dados e 6 deixam claro que preveem o passo seguinte (Tabelas~\ref{tab:estudos1} e~\ref{tab:estudos2}). A maioria trata consumo elétrico de edifícios ou campus universitários, mas há exceções: Sim et al. (2022) preveem consumo de gás e Cordeiro-Costas et al. (2023) estudam uma habitação unifamiliar. Ambos foram mantidos pelo contributo metodológico: o primeiro pela seleção de variáveis de entrada e o segundo pela comparação entre modelos de aprendizagem automática e profunda com variáveis temporais cíclicas. A resolução vai de 5~min a 1~dia e o horizonte vai do passo seguinte a 72~h, pelo que os erros de artigos diferentes não são diretamente comparáveis. Li et al. (2025) é uma revisão qualitativa, sem método de pesquisa descrito, e serve apenas de enquadramento.
 
 \begin{table}[H]
   \centering
   \scriptsize
-  \label{tab:estudos}
   \setlength{\tabcolsep}{3pt}
   \begin{tabular}{|p{0.15\linewidth}|p{0.18\linewidth}|p{0.14\linewidth}|p{0.19\linewidth}|p{0.11\linewidth}|p{0.11\linewidth}|}
     \hline
@@ -66,6 +65,7 @@ Dos 23 estudos experimentais, só 4 comparam os modelos com um baseline simples,
     \hline
   \end{tabular}
   \caption{Estudos experimentais incluídos na revisão, por ordem alfabética (parte 1 de 2).}
+  \label{tab:estudos1}
 \end{table}
 
 \begin{table}[H]
@@ -100,6 +100,7 @@ Dos 23 estudos experimentais, só 4 comparam os modelos com um baseline simples,
     \hline
   \end{tabular}
   \caption{Estudos experimentais incluídos na revisão, por ordem alfabética (parte 2 de 2).}
+  \label{tab:estudos2}
 \end{table}
 
 \section{Modelos de previsão a curto prazo}
@@ -161,7 +162,7 @@ A lacuna mais clara é de protocolo e não de arquitetura: poucos estudos permit
   \item só 4 analisam os erros por picos, meses ou tipos de dia (Bui et al., 2020; Al Enany et al., 2026; Jung et al., 2021; Bellahsen e Dagdougui, 2021).
 \end{itemize}
 
-Este trabalho não propõe uma arquitetura nova. O contributo é aplicar um protocolo completo à previsão do consumo elétrico horário dos edifícios ABR, C e ICSTM do campus da Universidade Valahia de T\^{a}rgovi\c{s}te (Roménia), com os dados do projeto E-LAND (E-LAND, 2022):
+Este trabalho não propõe uma arquitetura nova. O contributo é aplicar um protocolo completo à previsão do consumo elétrico horário do edifício ABR do campus da Universidade Valahia de T\^{a}rgovi\c{s}te (Roménia), com os dados do projeto E-LAND (E-LAND, 2022):
 
 \begin{enumerate}
     \item Previsão do consumo da hora seguinte do edifício ABR, com dois modelos de aprendizagem profunda (MLP e LSTM) comparados com três referências simples: a persistência, a mesma hora do dia anterior e a mesma hora da semana anterior.
@@ -175,4 +176,4 @@ Os dados têm ainda uma mudança de regime em 2020: o consumo médio desce cerca
 
 % Faz com que as 25 referências apareçam na lista de referências do relatório
 % (desde que o referencias.bib esteja carregado no documento principal).
-\nocite{eland2022dataset,ahmed2024,akter2025,alenany2026,amami2025,bellahsen2021,bui2020,cao2025,chiu2023,cordeirocostas2023,durand2022,elhabyb2024,gao2020,gaoruan2021,hu2023,jung2021,kim2025,li2025,marianohernandez2022,ogunjuyigbe2021,perakis2025,ribeiro2022,sadeghianbroujeny2023,sim2022,sun2020}
+\nocite{eland2022dataset,ahmed2024,akter2025efficient,alenany2026reducing,amami2025,bellahsen2021,bui2020,cao2025,chiu2023,cordeirocostas2023,durand2022,elhabyb2024,gao2020,gaoruan2021,hu2023,jung2021,kim2025,li2025,marianohernandez2022,ogunjuyigbe2021,perakis2025,ribeiro2022,sadeghianbroujeny2023,sim2022,sun2020}

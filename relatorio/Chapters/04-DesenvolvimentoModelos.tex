@@ -6,7 +6,7 @@ Foram desenvolvidos dois modelos de aprendizagem profunda para prever o consumo 
     \item Multilayer Perceptron (MLP)
     \item Long Short-Term Memory (LSTM)
 \end{itemize}
-Ambos usam as mesmas entradas, a mesma divisão dos dados, as mesmas referências e o mesmo procedimento de treino, para que a comparação seja direta.
+Ambos usam a mesma informação de entrada, a mesma divisão dos dados, as mesmas referências e o mesmo procedimento de treino, para que a comparação seja direta.
 
 
 \section{Escolha das arquiteturas}
@@ -31,6 +31,8 @@ Cada amostra usa o consumo das últimas 168 horas (uma semana completa, de $t-16
 As janelas que atravessam a passagem de 28 de fevereiro para 1 de março de 2020 foram descartadas, porque o dia 29 de fevereiro não existe na série. Ficaram 17\,184 amostras válidas. Um teste automático confirmou que nenhuma entrada depende de valores posteriores ao instante da previsão: ao alterar os valores futuros da série, as entradas das amostras anteriores mantêm-se iguais.
 
 \section{Arquitetura e treino}
+
+A Tabela~\ref{tab:arquiteturas} resume a arquitetura e os hiperparâmetros de treino de cada modelo.
 
 \begin{table}[H]
     \centering
@@ -57,7 +59,7 @@ As janelas que atravessam a passagem de 28 de fevereiro para 1 de março de 2020
 
 Os dois modelos foram implementados em PyTorch e treinados com o mesmo procedimento. A paragem antecipada (\textit{early stopping}) monitoriza o erro no conjunto de validação e repõe os pesos da melhor época, e os lotes de treino são baralhados em cada época.
 
-Os hiperparâmetros foram escolhidos com uma pequena procura feita apenas no conjunto de validação. Para cada modelo foram testadas quatro configurações (a original, uma taxa de aprendizagem menor, mais capacidade com mais regularização e um modelo mais pequeno), cada uma treinada com 3 sementes, e foi escolhida a de menor MAE médio de validação. No MLP, a configuração escolhida (128-64 com \textit{dropout}) teve um MAE de validação de 3,45 kWh, mas a diferença para a segunda (0,10 kWh) é da mesma ordem do desvio padrão entre sementes. Na LSTM, a configuração escolhida foi a original com uma taxa de aprendizagem dez vezes menor.
+Os hiperparâmetros foram escolhidos com uma pequena procura feita apenas no conjunto de validação. Para cada modelo foram testadas quatro configurações, cada uma treinada com 3 sementes, e foi escolhida a de menor MAE médio de validação. No MLP, as configurações foram a original (64-32), a mesma com uma taxa de aprendizagem menor, uma rede maior (128-64) com \textit{dropout} e \textit{weight decay}, e uma rede mais pequena (32). Na LSTM, foram a original (2 camadas de 64 unidades), a mesma com uma taxa de aprendizagem menor, a mesma com mais \textit{dropout} e \textit{weight decay}, e uma rede mais pequena (1 camada de 32 unidades). No MLP, a configuração escolhida (128-64 com \textit{dropout}) teve um MAE de validação de 3,45 kWh, mas a diferença para a segunda (0,10 kWh) é da mesma ordem do desvio padrão entre sementes. Na LSTM, a configuração escolhida foi a original com uma taxa de aprendizagem dez vezes menor (MAE de validação de 3,75 kWh), praticamente empatada com a de mais regularização (3,80 kWh), já que a diferença é menor do que o desvio padrão entre sementes.
 
 Para avaliar a variabilidade dos resultados, cada modelo foi treinado com 5 sementes (42, 1, 2, 3 e 4), e as métricas são apresentadas como média e desvio padrão.
 
@@ -70,10 +72,27 @@ Para contextualizar o desempenho dos modelos, foram usadas três referências si
 \end{itemize}
 
 \section{Divisão dos dados}
+\label{sec:divisao}
 As amostras foram divididas cronologicamente pelo instante do alvo, sem mistura aleatória: 70\% para treino (de 8 de janeiro de 2019 a 31 de maio de 2020, 12\,028 amostras), 15\% para validação (até 15 de setembro de 2020, 2\,578 amostras) e 15\% para teste (até 31 de dezembro de 2020, 2\,578 amostras). O consumo foi normalizado com a média e o desvio padrão do conjunto de treino.
 
 O treino de cada modelo foi feito em dois passos. Primeiro, o modelo foi treinado no conjunto de treino com paragem antecipada na validação, o que permitiu escolher os hiperparâmetros e o número de épocas. Depois, foi treinado de novo, com a mesma semente, em treino e validação juntos, durante esse número de épocas e com a normalização reajustada a esses dados. Assim, o modelo final vê os dados mais recentes antes do teste. Esta decisão foi tomada antes da avaliação, e o teste foi usado uma única vez, para a avaliação final.
 
+
+\section{Curvas de aprendizagem}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{Figures/Theme/curvas_aprendizagem_mlp.png}
+
+    \medskip
+    \includegraphics[width=0.85\textwidth]{Figures/Theme/curvas_aprendizagem_lstm.png}
+    \caption{Erro de treino e de validação ao longo das épocas (MSE na escala normalizada, semente 42): MLP em cima e LSTM em baixo}
+    \label{fig:curvas}
+\end{figure}
+
+Na Figura~\ref{fig:curvas}, pode-se ver que o erro de validação do MLP é mínimo logo na segunda época (o que aconteceu em todas as sementes) e depois sobe ligeiramente, cerca de 12\% até à época 12, enquanto o erro de treino continua a descer. Isto indica um sobreajuste ligeiro e precoce, que a paragem antecipada controla: o modelo final é treinado só durante as épocas escolhidas na validação. A LSTM, com uma taxa de aprendizagem dez vezes menor, aprende mais devagar e atinge o mínimo por volta da época 9 (10 em média nas sementes), mantendo-se depois estável.
+
+O erro de treino fica acima do de validação nas primeiras épocas. Isto deve-se a o treino ter o \textit{dropout} ativo e incluir 2019, com um consumo mais alto e mais variável do que o verão de 2020 da validação. Por isso, a subida do erro de validação não resulta tanto de o modelo decorar os exemplos de treino, mas de se ajustar a padrões de 2019 que não se repetem em 2020.
 
 \section{Comparação dos modelos}
 
@@ -103,12 +122,13 @@ Com base nos resultados da Tabela~\ref{tab:comparacao_modelos}, vemos que:
 \begin{itemize}
     \item \textbf{Na validação}, os dois modelos têm menor erro do que a persistência nas três métricas, e o MLP é o modelo com menor erro.
     \item \textbf{No teste}, o MLP é o melhor modelo e supera a persistência em todas as métricas e em todas as sementes: reduz o MAE em 13\% e o RMSE em 28\%. A LSTM tem um MAE praticamente igual ao da persistência, mas um RMSE 12\% mais baixo e um R\textsuperscript{2} mais alto, o que significa que comete menos erros grandes.
-    \item \textbf{Os dois modelos generalizam bem}, já que o desempenho no teste não é pior do que na validação. O reajuste em treino e validação melhorou ligeiramente os dois modelos (o MAE do MLP passou de 2,87 para 2,81 kWh e o da LSTM de 3,41 para 3,29 kWh). Ainda assim, o MLP teve o menor erro de validação logo na segunda época, em todas as sementes, o que mostra que aprende muito depressa e começa a sobreajustar cedo. A LSTM precisou, em média, de 10 épocas.
+    \item \textbf{O MLP generaliza melhor do que a LSTM.} Os erros absolutos não são comparáveis entre a validação e o teste, porque o teste é um período mais fácil de prever: a própria persistência passa de um MAE de 4,02 kWh na validação para 3,23 kWh no teste. Em relação à persistência, o MLP reduz o MAE em 14\% na validação e em 13\% no teste, ou seja, mantém a vantagem. A LSTM reduz o MAE em 7\% na validação, mas no teste fica 2\% pior do que a persistência. O reajuste em treino e validação melhorou ligeiramente os dois modelos (o MAE do MLP passou de 2,87 para 2,81 kWh e o da LSTM de 3,41 para 3,29 kWh).
     \item \textbf{A LSTM é bastante mais pesada do que o MLP}: tem cerca de 53 mil parâmetros, demorou em média 426 segundos a treinar e 270 milissegundos a prever o conjunto de teste, contra cerca de 30 mil parâmetros, 6,5 segundos e 1,5 milissegundos do MLP. Este custo extra não se traduz numa vantagem no teste.
 \end{itemize}
 
 
 \section{Análise dos erros}
+\label{sec:analise_erros}
 
 \begin{figure}[H]
     \centering
@@ -121,7 +141,7 @@ Na Figura~\ref{fig:analise_erros} e nos erros do conjunto de teste, vemos que:
 
 \begin{itemize}
     \item \textbf{Os maiores erros acontecem nas manhãs, às 8h e 9h}, quando o consumo sobe com o início da atividade, e concentram-se em outubro de 2020. A LSTM subestima muito esta subida: às 8h, o erro médio é de $-7{,}8$ kWh, e entre 12 e 21 de outubro chegou a prever cerca de 25 kWh quando o consumo real foi de 55 a 80 kWh. O MLP também erra mais a estas horas, mas com erros menores (MAE de 5,6 kWh às 8h, contra 10,0 kWh da LSTM).
-    \item \textbf{Há dias atípicos que nenhum modelo consegue prever}. A 28 de outubro de 2020, o MLP previu entre 58 e 65 kWh às 8h e 9h, quando o consumo foi de 27 a 32 kWh. Sem variáveis de calendário nem informação sobre a ocupação, o modelo não tem forma de saber que esse dia teve menos atividade.
+    \item \textbf{Há dias atípicos que nenhum modelo consegue prever}. A 28 de outubro de 2020, o MLP previu entre 58 e 65 kWh às 8h e 9h, quando o consumo foi de 27 a 32 kWh. Sem informação sobre feriados, calendário letivo ou ocupação, o modelo não tem forma de saber que esse dia teve menos atividade.
     \item \textbf{Sobrestimação e subestimação}: o MLP subestima em 63\% das horas, mas por pouco (a mediana do erro é de $-0{,}76$ kWh). A LSTM está equilibrada, com cerca de metade das horas sobrestimadas e metade subestimadas.
     \item \textbf{Picos de consumo}: considerando como pico as horas acima de 67,0 kWh (o percentil 90 do treino e da validação), há 95 horas de pico no teste. O MLP tem um MAE de 7,2 kWh nestas horas, contra 10,3 kWh da LSTM, e os dois subestimam 58\% dos picos.
 \end{itemize}

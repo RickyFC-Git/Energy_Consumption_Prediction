@@ -7,36 +7,12 @@ O protótipo é uma aplicação Streamlit que prevê o consumo elétrico de um e
 A aplicação permite escolher o edifício, os modelos e o período a analisar, e compara o LSTM e o MLP com três referências: a persistência (consumo da hora anterior), a mesma hora do dia anterior e a mesma hora da semana anterior. Os resultados são apresentados em três vistas: o consumo observado contra o previsto, as métricas de desempenho e a análise de erros, com os episódios de erro elevado e o erro por hora do dia.
 
 \section{Rigor metodológico}
-A divisão dos dados é cronológica (70\% treino, 15\% validação e 15\% teste) e é a mesma usada no treino: o treino vai de 8 de janeiro de 2019 a 31 de maio de 2020, a validação até 15 de setembro de 2020 e o teste até 31 de dezembro de 2020. Os normalizadores (\textit{scalers}) foram ajustados apenas com o conjunto de treino.
+A divisão dos dados é cronológica (70\% treino, 15\% validação e 15\% teste) e é a mesma usada no treino: o treino vai de 8 de janeiro de 2019 a 31 de maio de 2020, a validação até 15 de setembro de 2020 e o teste até 31 de dezembro de 2020. A normalização de cada modelo é a do modelo final, ajustada com os dados de treino e validação, sem usar o conjunto de teste (Secção~\ref{sec:divisao}).
 
-Cada previsão usa apenas informação disponível no instante $t$. Um teste automático de fuga de informação altera os valores futuros da série e confirma que as entradas das amostras anteriores não mudam. O protótipo reproduz as previsões dos notebooks do grupo com uma diferença máxima inferior a $3\times10^{-5}$ kWh, tanto no LSTM como no MLP, o que mostra que a aplicação e o treino dão o mesmo resultado.
+Cada previsão usa apenas informação disponível no instante $t$. Um teste automático de fuga de informação altera os valores futuros da série e confirma que as entradas das amostras anteriores não mudam. Outro teste confirma que o protótipo reproduz as previsões de teste guardadas pelos scripts de treino, o que mostra que a aplicação e o treino dão o mesmo resultado.
 
-\section{Resultados no conjunto de teste}
-
-\begin{table}[H]
-    \centering
-    \label{tab:resultados_teste}
-    \begin{tabular}{lrrr}
-        \toprule
-        Modelo & MAE (kWh) & RMSE (kWh) & R\textsuperscript{2} \\
-        \midrule
-        Persistência (hora anterior) & 3,225 & 5,851 & 0,846 \\
-        Mesma hora do dia anterior & 5,170 & 10,328 & 0,519 \\
-        Mesma hora da semana anterior & 5,860 & 9,354 & 0,606 \\
-        LSTM & 3,254 & 5,313 & 0,873 \\
-        MLP & 3,542 & 4,823 & 0,895 \\
-        \bottomrule
-    \end{tabular}
-    \caption{Desempenho no conjunto de teste do edifício ABR}
-\end{table}
-
-A persistência é uma referência muito forte na previsão a 1 hora, porque o consumo do ABR tem uma autocorrelação de cerca de 0,97 com a hora anterior. Nenhum dos modelos de aprendizagem profunda a supera em MAE, mas ambos têm menor RMSE e maior R\textsuperscript{2}, ou seja, cometem menos erros grandes, embora o erro típico seja ligeiramente maior. O MLP tem o melhor RMSE e R\textsuperscript{2}, e o LSTM o MAE mais próximo da persistência.
-
-Nas horas de pico (acima de 71,9 kWh, o percentil 90 do treino), o MLP tem o menor MAE (8,10 kWh, contra 9,76 kWh da persistência e 10,43 kWh do LSTM), mas subestima 71\% dos picos, contra 51\% da persistência.
-
-Os erros em validação e teste são menores do que no treino. O treino inclui 2019, com consumo mais elevado e mais variável, enquanto a validação e o teste estão em 2020, quando o consumo médio do ABR é cerca de 29\% mais baixo. Como o MAE e o RMSE estão em kWh, um consumo mais baixo tende a dar erros absolutos menores. Esta mudança de comportamento pode estar relacionada com a pandemia, mas os dados não o permitem confirmar.
-
-O LSTM guardado corresponde à época 1, porque foi aí que o erro de validação foi mínimo. Nas épocas seguintes, o erro de treino continuou a descer e o de validação aumentou, o que indica sobreajuste.
+\section{Resultados}
+Os resultados dos modelos usados pelo protótipo estão na Tabela~\ref{tab:comparacao_modelos}. O protótipo mostra as mesmas métricas para qualquer período escolhido, e também os episódios de erro elevado e o erro por hora do dia, descritos na Secção~\ref{sec:analise_erros}.
 
 \section{Limitações}
 \begin{itemize}
@@ -44,12 +20,10 @@ O LSTM guardado corresponde à época 1, porque foi aí que o erro de validaçã
     \item A previsão é feita apenas a 1 hora.
     \item As variáveis de calendário de dia da semana não foram usadas.
     \item Não são usados dados meteorológicos nem outras fontes externas.
-    \item O LSTM foi selecionado na primeira época de treino, o que limita o seu desempenho.
 \end{itemize}
 
 \section{Trabalho futuro}
 \begin{itemize}
     \item Treinar e exportar modelos para os edifícios C e ICSTM.
-    \item Voltar a treinar o LSTM com mais regularização, uma taxa de aprendizagem menor ou outro critério de paragem.
     \item Testar horizontes maiores (por exemplo, $t+24$) e modelos que tratem melhor os picos de consumo.
 \end{itemize}
