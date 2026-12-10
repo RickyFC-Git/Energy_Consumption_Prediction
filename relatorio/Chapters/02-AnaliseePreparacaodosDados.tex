@@ -93,5 +93,63 @@ Nos padrões podemos observar que o ABR é o edifício com maior consumo e pode-
 Em suma, este grupo tem maiores valores em alturas de inverno e menores, quase 0 em alturas de verão. O edifício que utiliza mais desta energia é o ABR e o que utiliza menos é o ICSTM. 
 
 \section{Produção Fotovoltaica}
-Este grupo houve alguns problemas relativamente aos passados, sendo que foram identificados em valores inconsistentes 89 valores. Estes indicam produção 
+Este grupo houve alguns problemas relativamente aos passados, sendo que foram identificados em valores inconsistentes 89 valores. Estes indicam produção noturnanoturna, todos na série do parque 2 (\texttt{pv\_02}), às 5h, entre abril e agosto. Por serem valores muito baixos e compatíveis com o nascer do sol nos meses de verão, foram mantidos.
+
+Os ficheiros \texttt{PV\_01.csv}, \texttt{PV\_02.csv} e \texttt{PV\_rooftop\_1337\_specannualyield.csv} foram juntos numa só tabela, com uma coluna por parque (\texttt{pv\_01}, \texttt{pv\_02} e \texttt{pv\_roof}). Cada série tem 8760 registos horários de 2019, em kWh por kWp instalado, sem valores em falta, negativos ou superiores a 1.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/distribuicoes_histogramas.png}
+    \caption{Distribuição da produção fotovoltaica por parque}
+    \label{fig:pv_distribuicao}
+\end{figure}
+
+Na Figura~\ref{fig:pv_distribuicao}, pode-se ver que a distribuição é assimétrica positiva nos três parques, porque grande parte das horas tem produção nula.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/perfil_horario.png}
+    \caption{Produção fotovoltaica média por hora do dia}
+    \label{fig:pv_hora}
+\end{figure}
+
+Na Figura~\ref{fig:pv_hora}, pode-se ver que a produção se concentra entre as 11h e as 14h, e é nula durante a noite.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/padrao_sazonal_mediana_sem_zeros.png}
+    \caption{Produção fotovoltaica mediana por mês, excluindo as horas sem produção}
+    \label{fig:pv_mes}
+\end{figure}
+
+Na Figura~\ref{fig:pv_mes}, pode-se ver que a produção é maior nos meses de verão. Não há um padrão semanal com significado, já que a produção depende da radiação solar e não do dia da semana.
+
+Os valores atípicos foram identificados com o z-score modificado (baseado na mediana e no desvio absoluto mediano), com limiar de 3,5, excluindo as horas sem produção. Foram usados três métodos: a comparação com os registos da mesma hora e do mesmo mês, a comparação entre parques e a comparação dos totais diários com os restantes dias do mesmo mês. Da análise individual dos casos sinalizados, foram identificados 31 registos em que \texttt{pv\_01} e \texttt{pv\_roof} tinham produção nula entre as 10h e as 14h, enquanto \texttt{pv\_02} tinha produção normal. Estes registos foram considerados falhas de registo e estimados a partir de \texttt{pv\_02}, multiplicado pela razão típica entre os parques para a mesma hora e mês.
+
+
+\section{Produção Solar Térmica}
+O ficheiro \texttt{Solar\_Thermal.csv} contém 8760 registos horários do fator de capacidade de um coletor solar térmico, uma fração entre 0 e 1. Segundo a documentação do dataset, os dados são de 2021. Não há valores em falta nem fora do intervalo esperado, mas 71,5\% das horas têm produção nula, pelo que a mediana é zero e a média é de 0,105.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/solar_termico_perfis.png}
+    \caption{Produção solar térmica: distribuição, perfil horário, médias mensais e evolução diária}
+    \label{fig:solar_termico}
+\end{figure}
+
+Na Figura~\ref{fig:solar_termico}, pode-se ver que a produção tem um ciclo diário claro, com o máximo por volta das 12h, e que agosto é o mês com mais produção e dezembro o mês com menos. A autocorrelação com o mesmo instante do dia anterior é de 0,82. Considerando só as horas com produção, o critério do IQR não identificou valores atípicos, e os zeros foram mantidos, por corresponderem a períodos reais sem radiação.
+
+
+\section{Produção Eólica}
+O ficheiro \texttt{Wind.csv} contém 8760 registos horários do fator de capacidade de uma turbina eólica, também uma fração entre 0 e 1, relativos a 2021. Não há valores em falta nem fora do intervalo. A produção é muito baixa e intermitente: em 77,4\% das horas o fator de capacidade é nulo (vento abaixo da velocidade de arranque), em 21,5\% fica entre 0 e 0,3 e só em 98 horas ultrapassa 0,3. A média é de 0,024 e o máximo de 0,87.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/eolica_sazonal.png}
+    \caption{Produção eólica média por mês e perfil diário por estação do ano}
+    \label{fig:eolica}
+\end{figure}
+
+Na Figura~\ref{fig:eolica}, pode-se ver que, ao contrário do consumo dos edifícios, a produção eólica não segue um padrão regular e é sobretudo determinada pelas condições meteorológicas. Pelo critério dos 3 desvios padrão em relação à média da mesma hora e do mesmo mês, foram identificadas 280 horas atípicas (3,2\%), correspondentes a rajadas. Estas horas foram mantidas, tal como os zeros, por corresponderem a produção real.
+
 
