@@ -41,3 +41,37 @@ Nesta seção, apresentamos a definição do problema de previsão de consumo de
     \label{tab:variaveis}
 \end{table}
 
+\clearpage
+
+\section{Conjunto de informação disponível em cada instante}
+
+O conjunto de informação $\mathcal{I}_t$ define o que o modelo pode ``saber'' quando prevê $y_{t+1}$. Tudo o que não pertence a $\mathcal{I}_t$ está proibido como entrada, mesmo que exista no ficheiro.
+
+\begin{table}[htbp]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}X}
+        \toprule
+        & \textbf{Informação} & \textbf{Disponível em $t$?} & \textbf{Razão} \\
+        \midrule
+        \textbf{Sim} & Consumo $y_s$ com $s \leq t$ (até $L$ horas atrás) & \textbf{Sim} & Já foi medido \\
+        \midrule
+        \textbf{Sim} & Hora do dia, dia da semana e fim de semana \textbf{da hora $t + 1$} & \textbf{Sim} & O calendário é determinístico e conhece-se com antecedência \\
+        \midrule
+        \textbf{Não} & Consumo $y_{t+1}$ ou posterior & \textbf{Não} & É o alvo (ou o futuro dele) \\
+        \midrule
+        \textbf{Não} & Valores de calendário calculados a partir do alvo (ex.: média do consumo nesta hora e dia da semana) & \textbf{Não} & Usam o consumo do próprio instante a prever e de instantes futuros \\
+        \midrule
+        \textbf{Não} & Colunas \texttt{atipico}, \texttt{zero\_longo} e \texttt{consumo\_original} guardadas em 4.2 & \textbf{Não} & Foram calculadas com o ano completo (média e desvio-padrão por hora e dia da semana, comprimento total das sequências de zeros), portanto incluem informação futura. Servem \textbf{só} para a análise de erros \\
+        \midrule
+        \textbf{Não} & Estatísticas de normalização calculadas em validação ou teste & \textbf{Não} & O \textit{scaler} é ajustado apenas ao treino (secção 4.5) \\
+        \midrule
+        \textbf{---} & Meteorologia, ocupação, horários letivos & \textbf{Não existe no dataset} & Limitação a discutir na secção 4.7 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Elementos permitidos e proibidos no conjunto de informação $\mathcal{I}_t$.}
+    \label{tab:conjunto_informacao}
+\end{table}
+
