@@ -1,4 +1,8 @@
+<<<<<<< Updated upstream
 This is LuaHBTeX, Version 1.25.7 (MiKTeX 26.5) (format=lualatex 2026.12.6)  10 DEC 2026 11:26
+=======
+This is LuaHBTeX, Version 1.25.7 (MiKTeX 26.5) (format=lualatex 2026.12.10)  10 DEC 2026 11:26
+>>>>>>> Stashed changes
  restricted system commands enabled.
  file:line:error style messages enabled.
 **c:/Users/adria/Documents/rumoai_/Energy_Consumption_Prediction/relatorio/UBIM
@@ -1599,18 +1603,10 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'portuguese'.
- (./UBIMain.aux (./Matter/00-Cover.aux)
-Package babel Info: 'portuguese' activates 'portuges' shorthands.
-(babel)             Reported on input line 10.
- (./Matter/01-FPage.aux)
-(./Chapters/01-RevisaodeLiteratura.aux)
-(./Chapters/02-AnaliseePreparacaodosDados.aux
 
-LaTeX Warning: Label `fig:histograma' multiply defined.
+No file UBIMain.aux.
 
-) (./Chapters/03-Carregamento.aux))
 \openout1 = UBIMain.aux
-
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 47.
 LaTeX Font Info:    ... okay on input line 47.
 LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 47.
@@ -1631,6 +1627,8 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 47.
 LaTeX Font Info:    ... okay on input line 47.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 47.
 LaTeX Font Info:    ... okay on input line 47.
+Package babel Info: 'portuguese' activates 'portuges' shorthands.
+(babel)             Reported on input line 47.
 
 (C:/Users/adria/AppData/Local/Programs/MiKTeX/tex/context/base/mkii/supp-pdf.mk
 ii
@@ -1664,7 +1662,6 @@ Package caption Info: listings package is loaded.
 Package caption Info: wrapfig package is loaded.
 Package caption Info: End \AtBeginDocument code.
 Package hyperref Info: Link coloring ON on input line 47.
- (./UBIMain.out) (./UBIMain.out)
 \@outlinefile=\write6
 
 \openout6 = UBIMain.out
@@ -1889,7 +1886,7 @@ Package fontspec Info:
 (fontspec)             - 'bold italic' (b/it) with NFSS spec.:
 (fontspec)             <->"name:Lato/BI:mode=node;script=latn;language=dflt;"
 
-<Figures/Theme/ubi_logo.png, id=74, 501.875pt x 501.875pt>
+<Figures/Theme/ubi_logo.png, id=6, 501.875pt x 501.875pt>
 File: Figures/Theme/ubi_logo.png Graphic file (type png)
 <use Figures/Theme/ubi_logo.png>
 Package luatex.def Info: Figures/Theme/ubi_logo.png  used on input line 34.
@@ -1903,7 +1900,7 @@ LaTeX Font Info:    External font `cmex10' loaded for size
 
 warning  (file Figures/Theme/Front-Page-BG.pdf) (pdf inclusion): PDF inclusion: 
 found PDF version '1.7', but at most version '1.5' allowed
-<Figures/Theme/Front-Page-BG.pdf, id=75, 597.23125pt x 845.1575pt>
+<Figures/Theme/Front-Page-BG.pdf, id=7, 597.23125pt x 845.1575pt>
 File: Figures/Theme/Front-Page-BG.pdf Graphic file (type pdf)
 <use Figures/Theme/Front-Page-BG.pdf>
 Package luatex.def Info: Figures/Theme/Front-Page-BG.pdf  used on input line 82
@@ -2015,29 +2012,33 @@ ce=0.7;letterspace=6;+tlig;"
 (fontspec)             Pagella/BI:mode=node;script=latn;language=dflt;letterspa
 ce=0.7;letterspace=6;+tlig;+smcp;"
 
- (./UBIMain.toc)
+
+No file UBIMain.toc.
 \tf@toc=\write7
 
 \openout7 = UBIMain.toc
- [4
+[4
 
 
 
 
-] (./UBIMain.lof)
+]
+No file UBIMain.lof.
 \tf@lof=\write8
 
 \openout8 = UBIMain.lof
- [5
+[5
 
 ]
 \openout2 = Chapters/01-RevisaodeLiteratura.aux
-
-(./Chapters/01-RevisaodeLiteratura.tex
+ (./Chapters/01-RevisaodeLiteratura.tex
 Cap\'{\i }tulo 1.
 Package newfloat Info: Setting Plan B file extension to `lof'... on input line 
 1.
-<Figures/Theme/prisma_revisao.png, id=137, 490.27968pt x 637.71048pt>
+
+LaTeX Warning: Reference `fig:prisma' on page 6 undefined on input line 17.
+
+<Figures/Theme/prisma_revisao.png, id=48, 490.27968pt x 637.71048pt>
 File: Figures/Theme/prisma_revisao.png Graphic file (type png)
 <use Figures/Theme/prisma_revisao.png>
 Package luatex.def Info: Figures/Theme/prisma_revisao.png  used on input line 2
@@ -2047,6 +2048,9 @@ Package luatex.def Info: Figures/Theme/prisma_revisao.png  used on input line 2
 
 
 ]
+
+LaTeX Warning: Reference `tab:estudos' on page 7 undefined on input line 31.
+
 LaTeX Font Info:    External font `cmex10' loaded for size
 (Font)              <5> on input line 39.
 
@@ -2192,11 +2196,14 @@ LaTeX Warning: Citation 'sun2020' undefined on input line 177.
 \openout2 = Chapters/02-AnaliseePreparacaodosDados.aux
  (./Chapters/02-AnaliseePreparacaodosDados.tex
 Cap\'{\i }tulo 2.
-<Figures/Theme/consumo_medio_eletrico.png, id=186, 1091.9997pt x 297.0297pt>
+
+LaTeX Warning: Reference `fig:elec_mes' on page 14 undefined on input line 19.
+
+<Figures/Theme/consumo_medio_eletrico.png, id=103, 1091.9997pt x 297.0297pt>
 File: Figures/Theme/consumo_medio_eletrico.png Graphic file (type png)
 <use Figures/Theme/consumo_medio_eletrico.png>
 Package luatex.def Info: Figures/Theme/consumo_medio_eletrico.png  used on inpu
-t line 21.
+t line 23.
 (luatex.def)             Requested size: 415.41043pt x 112.99483pt.
 [14
 
@@ -2204,26 +2211,89 @@ t line 21.
 
 
 ]
-<Figures/Theme/consumo_termico_mensal.png, id=191, 1076.22075pt x 787.14075pt>
+
+LaTeX Warning: File `Figures/Theme/consumo_eletrico_dia.png' not found on input
+ line 32.
+
+
+./Chapters/02-AnaliseePreparacaodosDados.tex:32: Package luatex.def Error: File
+ `Figures/Theme/consumo_eletrico_dia.png' not found: using draft setting.
+
+See the luatex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.32 ...h]{Figures/Theme/consumo_eletrico_dia.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Reference `fig:elec_dia' on page 15 undefined on input line 37.
+
+[15<./Figures/Theme/consumo_medio_eletrico.png>]
+
+LaTeX Warning: File `Figures/Theme/consumo_eletrico_semana.png' not found on in
+put line 41.
+
+
+./Chapters/02-AnaliseePreparacaodosDados.tex:41: Package luatex.def Error: File
+ `Figures/Theme/consumo_eletrico_semana.png' not found: using draft setting.
+
+See the luatex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.41 ...Figures/Theme/consumo_eletrico_semana.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: Reference `fig:elec_semana' on page 16 undefined on input line 4
+6.
+
+
+LaTeX Warning: File `Figures/Theme/consumo_eletrico_estacao.png' not found on i
+nput line 50.
+
+
+./Chapters/02-AnaliseePreparacaodosDados.tex:50: Package luatex.def Error: File
+ `Figures/Theme/consumo_eletrico_estacao.png' not found: using draft setting.
+
+See the luatex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.50 ...igures/Theme/consumo_eletrico_estacao.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+[16]
+
+LaTeX Warning: Reference `fig:elec_estacao' on page 17 undefined on input line 
+55.
+
+<Figures/Theme/consumo_termico_mensal.png, id=122, 1076.22075pt x 787.14075pt>
 File: Figures/Theme/consumo_termico_mensal.png Graphic file (type png)
 <use Figures/Theme/consumo_termico_mensal.png>
 Package luatex.def Info: Figures/Theme/consumo_termico_mensal.png  used on inpu
-t line 36.
+t line 65.
 (luatex.def)             Requested size: 415.41043pt x 303.83682pt.
- [15<./Figures/Theme/consumo_medio_eletrico.png><./Figures/Theme/consumo_termico
-_mensal.png>]
-<Figures/Theme/padroes_termico.png, id=198, 1280.98575pt x 353.52075pt>
+[17]
+<Figures/Theme/padroes_termico.png, id=129, 1280.98575pt x 353.52075pt>
 File: Figures/Theme/padroes_termico.png Graphic file (type png)
 <use Figures/Theme/padroes_termico.png>
 Package luatex.def Info: Figures/Theme/padroes_termico.png  used on input line 
-45.
+74.
 (luatex.def)             Requested size: 415.41043pt x 114.63934pt.
-) [16<./Figures/Theme/padroes_termico.png>]
+) [18<./Figures/Theme/consumo_termico_mensal.png><./Figures/Theme/padroes_termic
+o.png>] [19]
 \openout2 = Chapters/03-Carregamento.aux
-
-(./Chapters/03-Carregamento.tex
+ (./Chapters/03-Carregamento.tex
 Cap\'{\i }tulo 3.
-) [17
+) [20
 
 
 
@@ -2265,10 +2335,14 @@ LaTeX Warning: Empty bibliography on input line 64.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
+<<<<<<< Updated upstream
 )
 runsystem(latexminted cleantemp  --timestamp 20261210112650Z F2954207D9DC99268F1
 EE94F678D9B30)...(Command execution disabled via shell_escape='p').
  (./UBIMain.aux (./Matter/00-Cover.aux)
+=======
+) (./UBIMain.aux (./Matter/00-Cover.aux)
+>>>>>>> Stashed changes
 (./Matter/01-FPage.aux) (./Chapters/01-RevisaodeLiteratura.aux)
 (./Chapters/02-AnaliseePreparacaodosDados.aux) (./Chapters/03-Carregamento.aux))
  ***********
@@ -2280,10 +2354,16 @@ L3 programming layer <2026-11-26>
 LaTeX Warning: There were undefined references.
 
 
-LaTeX Warning: There were multiply-defined labels.
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
-Package rerunfilecheck Info: File `UBIMain.out' has not changed.
-(rerunfilecheck)             Checksum: AE1B20CBD9F30FFA3126517978BFBABC;2819.
+
+Package rerunfilecheck Warning: File `UBIMain.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `UBIMain.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  AE1B20CBD9F30FFA3126517978BFBABC;2819.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                UBIMain
@@ -2295,14 +2375,14 @@ Package logreq Info: Writing requests to 'UBIMain.run.xml'.
 )
 
 Here is how much of LuaTeX's memory you used:
- 51384 strings out of 475446
+ 51412 strings out of 475446
  125189,2373549 words of node,token memory allocated
  607 words of node memory still in use:
    4 hlist, 1 vlist, 1 rule, 5 glue, 3 kern, 1 glyph, 21 attribute, 69 glue_spec
 , 11 attribute_list, 7 write nodes
-   avail lists: 1:6,2:2956,3:704,4:121,5:4391,6:251,7:6637,8:4,9:2077,10:12,11:6
-16
- 73238 multiletter control sequences out of 65536+600000
+   avail lists: 1:5,2:2956,3:704,4:69,5:4391,6:251,7:6637,8:4,9:2077,10:12,11:61
+6
+ 73306 multiletter control sequences out of 65536+600000
  87 fonts using 20044199 bytes
  121i,12n,141p,1252b,5118s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <c:/users/adria/appdata/local/programs/miktex/fonts/opentype/public/lm/lmmono10-
@@ -2317,9 +2397,9 @@ ype/typoland/lato/lato-bold.ttf><C:/Users/adria/AppData/Local/Programs/MiKTeX/fo
 nts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/adria/AppData/Local/Programs/M
 iKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/adria/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on UBIMain.pdf (18 pages, 1248016 bytes).
+Output written on UBIMain.pdf (21 pages, 1243878 bytes).
 
-PDF statistics: 269 PDF objects out of 1000 (max. 8388607)
- 47 named destinations out of 1000 (max. 1048576)
- 152 words of extra memory for PDF output out of 10000 (max. 100000000)
+PDF statistics: 209 PDF objects out of 1000 (max. 8388607)
+ 53 named destinations out of 1000 (max. 1048576)
+ 16 words of extra memory for PDF output out of 10000 (max. 100000000)
 

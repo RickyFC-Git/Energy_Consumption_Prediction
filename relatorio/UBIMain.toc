@@ -11,6 +11,6 @@
 \contentsline {section}{\numberline {1.6}Lacunas e posicionamento do trabalho}{12}{section.1.6}%
 \contentsline {chapter}{\numberline {2}Preparação dos Dados}{14}{chapter.2}%
 \contentsline {section}{\numberline {2.1}Consumo Elétrico}{14}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Consumo Térmico}{15}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Produção Fotovoltaica}{16}{subsection.2.1.2}%
-\contentsline {chapter}{\numberline {3}Carregamento}{17}{chapter.3}%
+\contentsline {subsection}{\numberline {2.1.1}Consumo Térmico}{17}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Produção Fotovoltaica}{19}{subsection.2.1.2}%
+\contentsline {chapter}{\numberline {3}Carregamento}{20}{chapter.3}%

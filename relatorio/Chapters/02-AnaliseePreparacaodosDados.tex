@@ -14,18 +14,47 @@ fotovoltaicas, energia solar térmica e uma pequena instalação eólica. Para a
 Estes foram  individualmente em notebooks para conseguirmos perceber melhor como cada grupo funcionava e podermos no final escolher qual o edifíciom,o tipo de consumo e de produção mais interessante para avançar. 
 
 \section{Consumo Elétrico}
-Este grupo não contém qualquer tipo de dados em falta ou duplicados, contudo existe muitos valores a zeros, no edifício ICSTM, principalmente em 2020 com ≃7,5\% do total. 
-No gráfico seguinte é possível visualizar a diferença de consumo entre os dois anos em análise e entre os vários edifícios. É possível concluir que o edifício ABR tem valores muito elevados em 2019, comparado com o ano seguinte e também com os outros edifícios.
+Os dados de consumo elétrico não têm valores em falta nem registos duplicados. Contudo, o edifício ICSTM tem muitas horas com consumo igual a zero, sobretudo em 2020 (652 horas, cerca de 7,4\% do ano).
+
+A Figura~\ref{fig:elec_mes} mostra a evolução do consumo médio mensal em cada edifício, nos dois anos. O ABR é o edifício com maior consumo, sobretudo em 2019, e o consumo médio desce cerca de 27--29\% de 2019 para 2020 nos três edifícios. No ABR, essa descida vem acompanhada de uma mudança de padrão: em 2019 o consumo é mais alto no inverno, enquanto em 2020 o pico passa para julho. No C, o padrão mantém-se nos dois anos, com mais consumo no inverno e menos no verão, sendo agosto de 2020 o mês mais baixo. No ICSTM, o consumo é mais alto entre junho e novembro, e em 2020 cai bastante entre março e maio e em setembro.
+
 \begin{figure}[H]
     \centering
     \includegraphics[width=1\textwidth]{Figures/Theme/consumo_medio_eletrico.png}
-    \caption{Consumo médio elétrico por edifício}
-    \label{fig:linhas}
+    \caption{Consumo médio elétrico por mês, em 2019 e 2020}
+    \label{fig:elec_mes}
 \end{figure}
 
+De seguida, analisaram-se os padrões de consumo diários, semanais e sazonais.
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/consumo_eletrico_dia.png}
+    \caption{Consumo médio elétrico por hora do dia}
+    \label{fig:elec_dia}
+\end{figure}
 
-Em seguida, também foi feita a mesma análise por horas. Novamente nota-se que o ABR
+Na Figura~\ref{fig:elec_dia}, pode-se ver que cada edifício tem um padrão diário diferente. No ABR o consumo é maior durante a manhã, com o pico entre as 10h e as 11h. No C é maior ao fim do dia, com o pico entre as 21h e as 22h. No ICSTM é maior entre as 6h e as 14h, descendo bastante a partir das 15h.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/consumo_eletrico_semana.png}
+    \caption{Consumo médio elétrico por dia da semana}
+    \label{fig:elec_semana}
+\end{figure}
+
+Na Figura~\ref{fig:elec_semana}, pode-se ver que, em 2019, o consumo é maior entre terça e sexta-feira e menor ao domingo nos três edifícios. Em 2020 este padrão desaparece, e a segunda-feira e o domingo passam a estar entre os dias de maior consumo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{Figures/Theme/consumo_eletrico_estacao.png}
+    \caption{Consumo médio elétrico por estação do ano}
+    \label{fig:elec_estacao}
+\end{figure}
+
+Na Figura~\ref{fig:elec_estacao}, pode-se ver que, no C, o consumo é maior no inverno do que no verão nos dois anos. No ABR isso só acontece em 2019, já que em 2020 o verão passa a ser a estação com mais consumo. No ICSTM o consumo é maior no verão e no outono.
+
+Com base nesta análise, escolheu-se o edifício ABR para a previsão do consumo elétrico, por ser o edifício com maior consumo, não ter horas com consumo nulo e ter a relação mais forte com o consumo da hora anterior. Deve, no entanto, ter-se em conta a mudança de comportamento entre 2019 e 2020, que terá de ser considerada na divisão dos dados e na análise dos erros.
 
 
 \subsection{Consumo Térmico}
