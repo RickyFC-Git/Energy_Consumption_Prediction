@@ -1,0 +1,46 @@
+# ---- LaTeX: ficheiros auxiliares ----
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.lol
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.dvi
+*.xdv
+
+# ---- Bibliografia (biblatex/biber/bibtex) ----
+*.bbl
+*.bbl-SAVE-ERROR
+*.bcf
+*.blg
+*.bcf-SAVE-ERROR
+*-blx.bib
+
+# ---- Índices / glossários ----
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+
+# ---- PDF gerado ----
+*.pdf
+
+# ---- Editor / sistema ----
+.vscode/
+.DS_Store
+Thumbs.db
+*~
