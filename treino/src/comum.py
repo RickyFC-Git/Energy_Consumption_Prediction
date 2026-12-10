@@ -1,7 +1,6 @@
 """Funções partilhadas pelos scripts de treino (MLP e LSTM).
 
-Reproduz a lógica dos notebooks ABR_MLP_168h.ipynb e lstm_abr_168h.ipynb:
-leitura dos dados preparados (secção 4.2), construção das amostras (secção 4.3),
+Leitura dos dados preparados (secção 4.2), construção das amostras (secção 4.3),
 divisão cronológica 70/15/15, referências (baselines), métricas e análise de erros.
 """
 from pathlib import Path
@@ -15,14 +14,15 @@ matplotlib.use("Agg")                      # gera os gráficos em ficheiro, sem 
 import matplotlib.pyplot as plt
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
-USAR_DIA_SEMANA = False                    # dia da semana desativado, como nos notebooks
+USAR_DIA_SEMANA = False                    # dia da semana desativado
 CALENDARIO = ["hora_sin", "hora_cos"] + (
     ["dia_sem_sin", "dia_sem_cos", "fim_de_semana"] if USAR_DIA_SEMANA else []
 )
+PERSISTENCIA = "Persistência (hora anterior)"
 NOMES_BASELINES = {
-    "Previous-hour baseline": 1,          # persistência: y_t
-    "Previous-day baseline": 24,          # mesma hora do dia anterior: y_{t-23}
-    "Previous-week baseline": 168,        # mesma hora da semana anterior: y_{t-167}
+    PERSISTENCIA: 1,                       # y_t
+    "Mesma hora do dia anterior": 24,      # y_{t-23}
+    "Mesma hora da semana anterior": 168,  # y_{t-167}
 }
 
 
@@ -35,6 +35,11 @@ def raiz_repositorio(inicio=None):
             raise FileNotFoundError("Não encontrei a pasta 'dataset'. Corre o script dentro do repositório.")
         p = p.parent
     return p
+
+
+def pasta_resultados():
+    """Pasta treino/resultados/, onde ficam todos os resultados do treino."""
+    return Path(__file__).resolve().parents[1] / "resultados"
 
 
 def caminho_dados(dados=None):
@@ -182,7 +187,18 @@ def previsoes_baselines(X_hist):
 
 
 def tabela_metricas(y_true, previsoes):
-    return pd.DataFrame([metricas(y_true, p, nome) for nome, p in previsoes.items()])
+    """MAE, RMSE e R2 de cada previsão e o ganho em relação à persistência (skill = 1 - MAE / MAE_persistência).
+
+    O R2 depende da variância de cada conjunto, por isso não deve ser comparado entre validação e teste; o skill
+    compara cada modelo com a referência mais simples no mesmo período.
+    """
+    t = pd.DataFrame([metricas(y_true, p, nome) for nome, p in previsoes.items()])
+    if PERSISTENCIA in previsoes:
+        mae_p = mean_absolute_error(y_true, previsoes[PERSISTENCIA])
+        rmse_p = float(np.sqrt(mean_squared_error(y_true, previsoes[PERSISTENCIA])))
+        t["Skill_MAE"] = 1 - t["MAE"] / mae_p
+        t["Skill_RMSE"] = 1 - t["RMSE"] / rmse_p
+    return t
 
 
 # ----------------------------------------------------------------------------- análise de erros
