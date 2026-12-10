@@ -19,7 +19,7 @@ High consumption is defined using the training P90 threshold of 71.908 kWh. Ther
 
 The previous-hour baseline has the lowest test MAE. LSTM has lower MAE than MLP, while MLP has lower RMSE and higher R2 than LSTM and all baselines. Thus the preferred model depends on the error criterion. MLP reduces the contribution of large errors but has a positive mean bias. All conclusions refer to these saved single-run experiments.
 
-Hourly MAE (largest values first for each model):
+Hourly MAE by hour of day:
 
               MLP    LSTM
 data_hora                
