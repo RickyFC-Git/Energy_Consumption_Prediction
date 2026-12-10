@@ -1,57 +1,38 @@
-<<<<<<< Updated upstream
-# ---- LaTeX: ficheiros auxiliares ----
+# ---- LaTeX: ficheiros gerados ao compilar ----
 *.aux
 *.log
-*.out
-*.toc
 *.lof
 *.lot
 *.lol
-*.fls
-*.fdb_latexmk
+*.out
+*.toc
+*.bcf
+*.bbl
+*.blg
+*.run.xml
 *.synctex.gz
 *.synctex(busy)
-*.run.xml
+*.fls
+*.fdb_latexmk
 *.nav
 *.snm
 *.vrb
-*.dvi
-*.xdv
+*-SAVE-ERROR
+_minted*/
+relatorio/UBIMain.pdf
 
-# ---- Bibliografia (biblatex/biber/bibtex) ----
-*.bbl
-*.bbl-SAVE-ERROR
-*.bcf
-*.blg
-*.bcf-SAVE-ERROR
-*-blx.bib
+# ---- Python e Jupyter ----
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
 
-# ---- Índices / glossários ----
-*.idx
-*.ilg
-*.ind
-*.glo
-*.gls
-*.glg
-*.acn
-*.acr
-*.alg
-
-# ---- PDF gerado ----
-*.pdf
-
-# ---- Editor / sistema ----
+# ---- Editores e sistema operativo ----
 .vscode/
+.idea/
 .DS_Store
 Thumbs.db
+desktop.ini
 *~
-=======
-UBIMain.log
-UBIMain.aux
-UBIMain.lof
-UBIMain.out
-UBIMain.bcf
-UBIMain.bbl-SAVE-ERROR
-UBIMain.synctex.gz
-UBIMain.toc
->>>>>>> Stashed changes
