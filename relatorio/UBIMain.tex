@@ -4,20 +4,24 @@
 % Document Variables (Title, Author, etc.)
 \input{Variables/Variables}
 
-
+% ---------- Pacotes ----------
+\usepackage{csquotes}            % necessário para o biblatex (antes dele)
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}            % necessário para \resizebox nas tabelas
 \usepackage{listings}
 \usepackage{xcolor}
 \usepackage{float}
-\usepackage{dirtree}     % Necessário para a árvore
-\usepackage{fontawesome5} % Necessário se você usou
-\usepackage{csquotes}
+\usepackage{dirtree}             % necessário para a árvore de diretórios
+\usepackage{fontawesome5}        % necessário se usaste ícones
+
+% ---------- Bibliografia ----------
 \usepackage[style=apa, backend=biber]{biblatex}
-\usepackage{tabularx}
-\addbibresource{referencias.bib}   % aqui leva o .bib
+\addbibresource{referencias.bib}
+
 \raggedbottom
 
-
+% ---------- Estilos de código ----------
 \lstdefinestyle{mypython}{
     language=Python,
     backgroundcolor=\color{gray!10},
@@ -51,8 +55,7 @@
 \include{Matter/00-Cover}
 \include{Matter/01-FPage}
 
-
-% Indíces
+% Índices
 \tableofcontents
 \listoffigures
 
@@ -65,11 +68,11 @@
 \include{Chapters/05-ProtocoloExperimental}
 \include{Chapters/06-Analise_dos_Erros}
 
-\nocite{*}
-\printbibliography[title={Referências}]
+% Bibliografia
+%\nocite{*}   % descomenta para listar TODAS as entradas do .bib
+\printbibliography[heading=bibintoc, title={Referências}]
 
 % Edição
 \input{Matter/08-BPage}
-
 
 \end{document}
