@@ -1,6 +1,6 @@
 # Previsão do Consumo Energético de Edifícios para Apoio à Gestão Inteligente
 
-Projeto Prático da unidade curricular **Redes Neuronais e Aprendizagem Profunda**
+Projeto Final da Unidade Curricular **Redes Neuronais e Aprendizagem Profunda**
 Licenciatura em Inteligência Artificial e Ciência de Dados — Universidade da Beira Interior (UBI)
 Ano letivo 2026/2027
 
@@ -52,18 +52,21 @@ anos completos, sem valores em falta nem horas com consumo nulo, e uma relação
 ```
 Energy_Consumption_Prediction/
 ├── dataset/
-│   ├── UVTgv_OD/originais_zenodo/ # ficheiros tal como vêm do Zenodo (um por edifício, tipo e ano)
-│   ├── UVTgv_OD/demand/          # consumo elétrico e térmico, com 2019 e 2020 juntos num ficheiro por edifício
-│   ├── UVTgv_OD/production/      # produção (fotovoltaica, solar térmica, eólica)
-│   └── final/                    # dados preparados (saída da secção 4.2), ex.: electrical_demand.csv
+│   ├── UVTgv_OD/originais_zenodo/  # ficheiros tal como vêm do Zenodo (um por edifício, tipo e ano)
+│   ├── UVTgv_OD/demand/            # consumo elétrico e térmico, com 2019 e 2020 juntos num ficheiro por edifício
+│   ├── UVTgv_OD/production/        # produção (fotovoltaica, solar térmica, eólica)
+│   └── final/                      # dados preparados (saída da secção 4.2), ex.: electrical_demand.csv
 ├── notebooks/
-│   ├── part_4.1/                 # análise exploratória e preparação dos dados (um notebook por tipo de energia)
-│   └── part_4.3/                 # definição do problema de previsão
+│   ├── part_4.1/                   # análise exploratória e preparação dos dados (um notebook por tipo de energia)
+│   └── part_4.3/                   # definição do problema de previsão
 ├── treino/
-│   ├── src/                      # scripts de treino e avaliação (MLP e LSTM)
-│   └── resultados/               # modelos, métricas, previsões e gráficos de cada modelo
-├── prototipo/                    # aplicação Streamlit (secção 5 do enunciado)
-└── Projeto PCEEAGI.pdf           # enunciado do projeto
+│   ├── src/                        # scripts de treino e avaliação (MLP e LSTM)
+│   └── resultados/                 # modelos, métricas, previsões e gráficos de cada modelo
+├── prototipo/                      # aplicação Streamlit (secção 5 do enunciado)
+├── relatorio/                      # relatório em LaTeX (UBIMain.tex, capítulos, figuras, bibliografia)
+│   └── scripts/                    # scripts que geram figuras do relatório (ex.: prisma.py)
+├── requirements.txt                # dependências do protótipo e dos testes
+└── Projeto PCEEAGI.pdf             # enunciado do projeto
 ```
 
 ## Metodologia
@@ -73,8 +76,8 @@ Energy_Consumption_Prediction/
 | Análise exploratória | 4.1 | Qualidade dos dados, distribuição, evolução temporal, padrões diários, semanais e sazonais, autocorrelação |
 | Preparação dos dados | 4.2 | Verificação da ordem e periodicidade, tratamento de zeros, identificação de valores atípicos (assinalados, não removidos) |
 | Definição do problema | 4.3 | Alvo $y_{t+1}$; entradas: consumo das últimas 168 h e hora do dia de $t+1$ em seno e cosseno; teste automático de ausência de fuga de informação |
-| Modelos | 4.4 | MLP (2 camadas densas, 128 e 64) e LSTM (2 camadas de 64 unidades), com hiperparâmetros escolhidos na validação; referências: persistência, mesma hora do dia anterior e da semana anterior |
-| Protocolo experimental | 4.5 | Divisão cronológica 70/15/15; normalização ajustada só nos dados de treino; paragem antecipada na validação; modelo final treinado de novo em treino + validação; 5 sementes; teste usado só na avaliação final |
+| Modelos | 4.4 | MLP (2 camadas densas, 128 e 64, dropout 0,2) e LSTM (2 camadas de 64 unidades, dropout 0,2, taxa de aprendizagem 1e-4), com hiperparâmetros escolhidos na validação; referências: persistência, mesma hora do dia anterior e da semana anterior |
+| Protocolo experimental | 4.5 | Divisão cronológica 70/15/15; normalização ajustada só nos dados usados para treinar cada modelo; paragem antecipada na validação; modelo final treinado de novo em treino + validação; 5 sementes; teste usado só na avaliação final |
 | Avaliação | 4.6 | MAE, RMSE e R², erros nos picos, sobrestimação e subestimação, períodos com maior erro |
 
 Divisão cronológica das amostras do edifício ABR:
@@ -99,8 +102,9 @@ Desempenho no conjunto de teste do edifício ABR (nos modelos, média ± desvio 
 
 O MLP supera as três referências em todas as métricas e em todas as sementes: reduz o MAE em 13% e o RMSE em 28% em
 relação à persistência. A LSTM tem um MAE praticamente igual ao da persistência, mas reduz o RMSE em 12%, e é muito mais
-pesada (cerca de 426 s de treino, contra 6,5 s do MLP). Os maiores erros concentram-se nas manhãs (8h e 9h) de
-outubro de 2020, quando o consumo sobe com o início da atividade.
+pesada (cerca de 426 s de treino, contra 6,5 s do MLP). Os maiores erros concentram-se nas manhãs de outubro de 2020,
+quando o arranque da atividade foge ao habitual: a LSTM fica muito abaixo do consumo real quando ele sobe de repente
+às 8h, e o MLP prevê a subida habitual em dias em que ela não acontece (por exemplo, 28/10, entre as 8h e as 10h).
 
 ## Reprodução
 
@@ -109,8 +113,11 @@ outubro de 2020, quando o consumo sobe com o início da atividade.
 ```bash
 conda create -n redes python=3.12 -y
 conda activate redes
-pip install numpy pandas matplotlib seaborn scikit-learn torch jupyter
+pip install -r requirements.txt                  # protótipo e testes
+pip install matplotlib seaborn torch jupyter     # notebooks e treino
 ```
+
+O mesmo ambiente serve para todas as partes do projeto.
 
 ### Análise e preparação dos dados (notebooks)
 
@@ -187,11 +194,11 @@ PyTorch nem de TensorFlow**.
 
 ### Executar
 
+Com o ambiente criado em [Ambiente](#ambiente) (basta o `requirements.txt` da raiz):
+
 ```bash
-cd prototipo
-conda create -n redes python=3.12 -y
 conda activate redes
-pip install -r requirements.txt
+cd prototipo
 streamlit run app.py
 ```
 

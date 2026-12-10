@@ -35,7 +35,6 @@ As janelas que atravessam a passagem de 28 de fevereiro para 1 de março de 2020
 \begin{table}[H]
     \centering
     \small
-    \label{tab:arquiteturas}
     \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
         \toprule
         & \textbf{MLP} & \textbf{LSTM} \\
@@ -53,6 +52,7 @@ As janelas que atravessam a passagem de 28 de fevereiro para 1 de março de 2020
         \bottomrule
     \end{tabularx}
     \caption{Arquitetura e hiperparâmetros de treino dos modelos}
+    \label{tab:arquiteturas}
 \end{table}
 
 Os dois modelos foram implementados em PyTorch e treinados com o mesmo procedimento. A paragem antecipada (\textit{early stopping}) monitoriza o erro no conjunto de validação e repõe os pesos da melhor época, e os lotes de treino são baralhados em cada época.
@@ -80,7 +80,7 @@ O treino de cada modelo foi feito em dois passos. Primeiro, o modelo foi treinad
 \begin{table}[H]
     \centering
     \small
-    \label{tab:comparacao_modelos}
+    
     \begin{tabular}{lrrrrrr}
         \toprule
         & \multicolumn{3}{c}{Validação} & \multicolumn{3}{c}{Teste} \\
@@ -95,6 +95,7 @@ O treino de cada modelo foi feito em dois passos. Primeiro, o modelo foi treinad
         \bottomrule
     \end{tabular}
     \caption{Desempenho na validação e no teste (nos modelos, média $\pm$ desvio padrão em 5 sementes)}
+    \label{tab:comparacao_modelos}
 \end{table}
 
 Com base nos resultados da Tabela~\ref{tab:comparacao_modelos}, vemos que:
