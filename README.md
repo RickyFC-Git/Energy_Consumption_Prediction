@@ -181,8 +181,6 @@ Opções comuns: `--edificio` (`ABR`, `C`, `ICSTM`), `--lookback` (168), `--epoc
 
 ## Protótipo: previsão do consumo elétrico na hora seguinte
 
-*Secção 5 do enunciado.*
-
 Aplicação interativa (Streamlit) que aplica os modelos treinados ao consumo horário de eletricidade dos edifícios ABR,
 C e ICSTM e mostra a previsão para a hora seguinte, o consumo observado contra o previsto, as métricas contra os
 modelos de referência (*baselines*) e os períodos com erro elevado. A inferência é feita em NumPy: **não precisa de
