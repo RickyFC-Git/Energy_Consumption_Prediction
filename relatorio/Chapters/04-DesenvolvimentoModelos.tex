@@ -90,7 +90,7 @@ O treino de cada modelo foi feito em dois passos. Primeiro, o modelo foi treinad
     \label{fig:curvas}
 \end{figure}
 
-Na Figura~\ref{fig:curvas}, pode-se ver que o erro de validação do MLP é mínimo logo na segunda época (o que aconteceu em todas as sementes) e depois sobe ligeiramente, cerca de 12\% até à época 12, enquanto o erro de treino continua a descer. Isto indica um sobreajuste ligeiro e precoce, que a paragem antecipada controla: o modelo final é treinado só durante as épocas escolhidas na validação. A LSTM, com uma taxa de aprendizagem dez vezes menor, aprende mais devagar e atinge o mínimo por volta da época 9 (10 em média nas sementes), mantendo-se depois estável.
+Na Figura \ref{fig:curvas}, pode-se ver que o erro de validação do MLP é mínimo logo na segunda época (o que aconteceu em todas as sementes) e depois sobe ligeiramente, cerca de 12\% até à época 12, enquanto o erro de treino continua a descer. Isto indica um sobreajuste ligeiro e precoce, que a paragem antecipada controla: o modelo final é treinado só durante as épocas escolhidas na validação. A LSTM, com uma taxa de aprendizagem dez vezes menor, aprende mais devagar e atinge o mínimo por volta da época 9 (10 em média nas sementes), mantendo-se depois estável.
 
 O erro de treino fica acima do de validação nas primeiras épocas. Isto deve-se a o treino ter o \textit{dropout} ativo e incluir 2019, com um consumo mais alto e mais variável do que o verão de 2020 da validação. Por isso, a subida do erro de validação não resulta tanto de o modelo decorar os exemplos de treino, mas de se ajustar a padrões de 2019 que não se repetem em 2020.
 
