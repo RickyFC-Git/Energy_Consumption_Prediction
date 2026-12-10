@@ -85,9 +85,9 @@ O conjunto de informação $\mathcal{I}_t$ define o que o modelo pode ``saber'' 
 \label{sec:metricas}
 Os modelos são avaliados com as métricas pedidas no enunciado, calculadas em kWh sobre as $n$ horas de cada conjunto, em que $y_i$ é o consumo observado, $\hat{y}_i$ o previsto e $\bar{y}$ a média do consumo observado:
 \begin{itemize}
-  \item \textbf{MAE} (erro absoluto médio): $\frac{1}{n}\sum_{i=1}^{n}|y_i-\hat{y}_i|$, o erro típico de uma previsão;
-  \item \textbf{RMSE} (raiz do erro quadrático médio): $\sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}$, que penaliza mais os erros grandes;
-  \item \textbf{R\textsuperscript{2}} (coeficiente de determinação): $1-\sum_{i}(y_i-\hat{y}_i)^2/\sum_{i}(y_i-\bar{y})^2$, a proporção da variância do consumo explicada pelo modelo.
+  \item \textbf{MAE} (erro absoluto médio): o erro típico de uma previsão;
+  \item \textbf{RMSE} (raiz do erro quadrático médio): penaliza mais os erros grandes;
+  \item \textbf{R\textsuperscript{2}} (coeficiente de determinação): proporção da variância do consumo explicada pelo modelo.
 \end{itemize}
 Como o R\textsuperscript{2} depende da variância do consumo em cada período, não é comparável entre a validação e o teste. Para comparar períodos usa-se a redução do MAE em relação à persistência, isto é, $1 - \mathrm{MAE}_{m}/\mathrm{MAE}_{p}$, em que $m$ é o modelo e $p$ a persistência.
 
