@@ -1,0 +1,86 @@
+{
+  "building": "ABR",
+  "target": "consumo",
+  "model": "LSTM",
+  "forecast_horizon_hours": 1,
+  "lookback_hours": 168,
+  "input_shape": [
+    168,
+    3
+  ],
+  "architecture": {
+    "lstm_layers": 2,
+    "hidden_size": 64,
+    "dropout": 0.2,
+    "dense_head": [
+      32,
+      1
+    ],
+    "trainable_parameters": 53057
+  },
+  "optimizer": "Adam",
+  "learning_rate": 0.0001,
+  "weight_decay": 0.0,
+  "lr_scheduler": "ReduceLROnPlateau(factor=0.5, patience=5)",
+  "loss": "MSELoss",
+  "batch_size": 64,
+  "max_epochs": 80,
+  "early_stopping_patience": 12,
+  "seeds": [
+    42,
+    1,
+    2,
+    3,
+    4
+  ],
+  "saved_seed": 2,
+  "best_epoch": 11,
+  "epochs_completed": 23,
+  "best_val_mse_scaled": 0.04424635925791909,
+  "training_seconds": 193.18,
+  "test_inference_seconds": 0.411156,
+  "device": "cpu",
+  "split_method": "chronological 70/15/15 by target timestamp",
+  "scaling": "StandardScaler fitted exclusively on Train",
+  "peak_threshold": 71.908,
+  "error_summary": {
+    "bias": 0.003177306288429921,
+    "mediana_erro": -0.13358539581298778,
+    "horas_sobrestimacao": 1244,
+    "pct_sobrestimacao": 48.25446082234291,
+    "horas_subestimacao": 1334,
+    "pct_subestimacao": 51.74553917765709,
+    "limiar_pico": 71.908,
+    "horas_pico_teste": 69,
+    "mae_picos": 9.332206200641133,
+    "rmse_picos": 12.864976299246795,
+    "bias_picos": -4.8956486913708686,
+    "pct_picos_subestimados": 59.42028985507246,
+    "mae_fora_picos": 3.0624628006899774
+  },
+  "metrics_mean_std_over_seeds": {
+    "mean": {
+      "melhor_epoca": 11.0,
+      "epocas": 23.0,
+      "tempo_treino_s": 200.54,
+      "val_MAE": 3.6803,
+      "val_RMSE": 5.273,
+      "val_R2": 0.7345,
+      "test_MAE": 3.2859,
+      "test_RMSE": 5.2243,
+      "test_R2": 0.8764
+    },
+    "std": {
+      "melhor_epoca": 2.1213,
+      "epocas": 2.1213,
+      "tempo_treino_s": 15.9843,
+      "val_MAE": 0.0732,
+      "val_RMSE": 0.0452,
+      "val_R2": 0.0045,
+      "test_MAE": 0.1967,
+      "test_RMSE": 0.3874,
+      "test_R2": 0.0182
+    }
+  },
+  "torch_version": "2.15.0+cu132"
+}
