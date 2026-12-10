@@ -1,0 +1,32 @@
+{
+  "building": "ABR",
+  "target": "consumo",
+  "model": "LSTM",
+  "forecast_horizon_hours": 1,
+  "lookback_hours": 168,
+  "input_shape": [
+    168,
+    3
+  ],
+  "architecture": {
+    "lstm_layers": 2,
+    "hidden_size": 64,
+    "dropout": 0.2,
+    "dense_head": [
+      32,
+      1
+    ],
+    "trainable_parameters": 53057
+  },
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "loss": "MSELoss",
+  "batch_size": 64,
+  "seed": 42,
+  "epochs_completed": 13,
+  "best_val_mse_scaled": 0.04859531129500124,
+  "training_seconds": 343.83,
+  "test_inference_seconds": 1.625824,
+  "split_method": "chronological 70/15/15 via data_splits_3.csv",
+  "scaling": "StandardScaler fitted exclusively on Train"
+}
