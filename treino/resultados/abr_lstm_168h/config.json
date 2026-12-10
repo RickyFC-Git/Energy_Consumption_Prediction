@@ -1,0 +1,88 @@
+{
+  "modelo": "lstm",
+  "edificio": "ABR",
+  "alvo": "consumo (kWh) na hora t+1",
+  "janela_horas": 168,
+  "horizonte_horas": 1,
+  "entradas": "sequência de L passos [consumo normalizado, sin e cos da hora do passo]; sin e cos da hora de t+1 juntos à última saída da LSTM, antes da cabeça densa",
+  "configuracao": {
+    "camadas": 2,
+    "dropout": 0.2,
+    "lr": 0.0001,
+    "unidades": 64,
+    "weight_decay": 0.0
+  },
+  "origem_configuracao": "procura_lstm_abr_168h.csv: B (2x64, lr 1e-4)",
+  "parametros_treinaveis": 53121,
+  "normalizacao_modelo_final": {
+    "media": 37.63753864065993,
+    "desvio_padrao": 22.84976248510313,
+    "ajustada_em": "treino + validação",
+    "aplicada_a": "janela e alvo"
+  },
+  "otimizador": "Adam",
+  "perda": "MSE (escala normalizada)",
+  "tamanho_lote": 64,
+  "baralhar_lotes": true,
+  "epocas_max_selecao": 100,
+  "paciencia": 10,
+  "epocas_modelo_final": 9,
+  "sementes": [
+    42,
+    1,
+    2,
+    3,
+    4
+  ],
+  "semente_guardada": 42,
+  "divisao": "cronológica 70/15/15 pelo instante do alvo",
+  "limiar_pico": 67.010115535,
+  "resumo_erros": {
+    "bias": -0.122529412577472,
+    "mediana_erro": 0.012710197997430228,
+    "horas_sobrestimacao": 1293,
+    "pct_sobrestimacao": 50.15515903801396,
+    "horas_subestimacao": 1285,
+    "pct_subestimacao": 49.84484096198604,
+    "limiar_pico": 67.010115535,
+    "horas_pico_teste": 95,
+    "mae_picos": 10.334666672733848,
+    "rmse_picos": 13.527183091424753,
+    "bias_picos": -4.683516230777038,
+    "pct_picos_subestimados": 57.89473684210527,
+    "mae_fora_picos": 3.0429081817828973
+  },
+  "metricas_media_dp": {
+    "mean": {
+      "melhor_epoca": 10.0,
+      "epocas_selecao": 20.0,
+      "tempo_selecao_s": 270.36,
+      "tempo_final_s": 155.78,
+      "inferencia_teste_ms": 270.352,
+      "val_MAE": 3.7436,
+      "val_RMSE": 5.3936,
+      "val_R2": 0.7223,
+      "test_MAE": 3.2859,
+      "test_RMSE": 5.1707,
+      "test_R2": 0.8792,
+      "test_MAE_sem_reajuste": 3.407,
+      "test_RMSE_sem_reajuste": 5.3442
+    },
+    "std": {
+      "melhor_epoca": 3.4641,
+      "epocas_selecao": 3.4641,
+      "tempo_selecao_s": 45.0044,
+      "tempo_final_s": 55.6495,
+      "inferencia_teste_ms": 10.5079,
+      "val_MAE": 0.0554,
+      "val_RMSE": 0.0468,
+      "val_R2": 0.0048,
+      "test_MAE": 0.1583,
+      "test_RMSE": 0.2638,
+      "test_R2": 0.0121,
+      "test_MAE_sem_reajuste": 0.1676,
+      "test_RMSE_sem_reajuste": 0.2809
+    }
+  },
+  "torch": "2.14.0+cpu"
+}
