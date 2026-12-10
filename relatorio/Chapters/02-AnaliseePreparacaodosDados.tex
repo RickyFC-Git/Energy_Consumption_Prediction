@@ -3,14 +3,15 @@
 O nosso dataset consiste em registos de consumo de eletricidade e de energia térmica para diferentes edifícios universitários, designadamente ABR, C e ICSTM, relativos aos anos de 2019 e 2020 e ficheiros relativos à produção de energia através de instalações 
 fotovoltaicas, energia solar térmica e uma pequena instalação eólica. 
 Cada ano tem 8760 registos horários. Como 2020 é bissexto mas também só tem 8760 registos, considerou-se que o dia 29 de fevereiro não está incluído, para que os dois anos tenham 365 dias e sejam comparáveis. As datas foram reconstruídas a partir de 1 de janeiro às 00:00 de cada ano, como indica a documentação do dataset.
+
 Para analisarmos estes ficheiros, foram agrupados para efeitos analíticos os csv da seguinte forma:
 
 \begin{itemize}
-    \item Consumo elétrico: foram agrupados três csvs que representam os três edifícios, contendo cada um duas colunas representando os anos(2019 e 2020)
-    \item Consumo térmico: tem a mesma extrutura que o consumo elétrico
-    \item Produção Fotovoltaica: os três csvs que representam cada um parque de produção foram agrupados representando cada coluna os parques de produção
-    \item Produção solar: manteve-se apenas o csv deste tipo de produção
-    \item Produção éolica: manteve-se também apenas o csv deste tipo de produção
+    \item \textbf{Consumo elétrico:} foram agrupados três csvs que representam os três edifícios, contendo cada um duas colunas representando os anos(2019 e 2020)
+    \item \textbf{Consumo térmico:} tem a mesma extrutura que o consumo elétrico
+    \item \textbf{Produção Fotovoltaica:} os três csvs que representam cada um parque de produção foram agrupados representando cada coluna os parques de produção
+    \item \textbf{Produção solar:} manteve-se apenas o csv deste tipo de produção
+    \item \textbf{Produção éolica:} manteve-se também apenas o csv deste tipo de produção
 \end{itemize}
 
 Estes foram  individualmente em notebooks para conseguirmos perceber melhor como cada grupo funcionava e podermos no final escolher qual o edifíciom,o tipo de consumo e de produção mais interessante para avançar. 
@@ -18,7 +19,13 @@ Estes foram  individualmente em notebooks para conseguirmos perceber melhor como
 \section{Consumo Elétrico}
 Os dados de consumo elétrico não têm valores em falta nem registos duplicados. Contudo, o edifício ICSTM tem muitas horas com consumo igual a zero, sobretudo em 2020 (652 horas, cerca de 7,4\% do ano).
 
-A Figura~\ref{fig:elec_mes} mostra a evolução do consumo médio mensal em cada edifício, nos dois anos. O ABR é o edifício com maior consumo, sobretudo em 2019, e o consumo médio desce cerca de 27--29\% de 2019 para 2020 nos três edifícios. No ABR, essa descida vem acompanhada de uma mudança de padrão: em 2019 o consumo é mais alto no inverno, enquanto em 2020 o pico passa para julho. No C, o padrão mantém-se nos dois anos, com mais consumo no inverno e menos no verão, sendo agosto de 2020 o mês mais baixo. No ICSTM, o consumo é mais alto entre junho e novembro, e em 2020 cai bastante entre março e maio e em setembro.
+A Figura~\ref{fig:elec_mes} mostra a evolução do consumo médio mensal em cada edifício, nos dois anos. 
+
+O ABR é o edifício com maior consumo, sobretudo em 2019, e o consumo médio desce cerca de 27--29\% de 2019 para 2020 nos três edifícios. Neste edifício, em 2019, o consumo é mais alto no inverno, enquanto em 2020 o pico passa para julho.
+
+No C, o padrão mantém-se nos dois anos, com mais consumo no inverno e menos no verão, sendo agosto de 2020 o mês mais baixo. 
+
+No ICSTM, o consumo é mais alto entre junho e novembro, e em 2020 cai bastante entre março e maio e em setembro.
 
 \begin{figure}[H]
     \centering
@@ -56,11 +63,11 @@ Na Figura~\ref{fig:elec_semana}, pode-se ver que, em 2019, o consumo é maior en
 
 Na Figura~\ref{fig:elec_estacao}, pode-se ver que, no C, o consumo é maior no inverno do que no verão nos dois anos. No ABR isso só acontece em 2019, já que em 2020 o verão passa a ser a estação com mais consumo. No ICSTM o consumo é maior no verão e no outono.
 
-Com base nesta análise, escolheu-se o edifício ABR para a previsão do consumo elétrico, por ser o edifício com maior consumo, não ter horas com consumo nulo e ter a relação mais forte com o consumo da hora anterior. Deve, no entanto, ter-se em conta a mudança de comportamento entre 2019 e 2020, que terá de ser considerada na divisão dos dados e na análise dos erros.
+Com base nesta análise, \textbf{escolheu-se o edifício ABR para a previsão do consumo elétrico}, por ser o edifício com maior consumo, não ter horas com consumo nulo e ter a relação mais forte com o consumo da hora anterior.
 
 \subsection{Preparação dos dados do edifício ABR}
 
-Os registos do ABR estão ordenados por data, sem datas repetidas e com intervalos de 1 hora entre 1 de janeiro de 2019 e 31 de dezembro de 2020, num total de 17\,520 registos. O ABR não tem valores em falta nem horas com consumo nulo, pelo que não foi necessária qualquer interpolação. Nos outros dois edifícios, só o ICSTM precisou de tratamento: as sequências de zeros até 3 horas foram interpoladas (248 horas) e as mais longas foram mantidas e assinaladas (421 horas), por poderem corresponder a paragens reais do edifício.
+Os registos do ABR estão ordenados por data, sem datas repetidas e com intervalos de 1 hora entre 1 de janeiro de 2019 e 31 de dezembro de 2020, num total de 17\,520 registos. O ABR não tem valores em falta nem horas com consumo nulo, pelo que não foi necessária qualquer interpolação.
 
 Consideraram-se atípicos os valores a mais de 3 desvios padrão da média do consumo da mesma hora e dia da semana, em cada ano. No ABR foram identificadas 112 horas atípicas em 2019 (1,3\%) e 17 em 2020 (0,2\%), concentradas sobretudo em dezembro de 2019. Estes valores foram assinalados, mas mantidos, por poderem corresponder a consumo real.
 
