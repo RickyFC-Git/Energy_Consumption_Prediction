@@ -12,21 +12,6 @@ Este repositório reúne:
 - o **treino e a avaliação** de dois modelos (MLP e LSTM), comparados com modelos de referência simples;
 - um **protótipo interativo** em Streamlit para visualizar as previsões e os erros;
 - o **relatório técnico** em LaTeX.
----
-
-## Índice
-
-1. [Objetivo](#objetivo)
-2. [Dados](#dados)
-3. [Estrutura do repositório](#estrutura-do-repositório)
-4. [Metodologia](#metodologia)
-5. [Resultados](#resultados)
-6. [Reprodução dos notebooks](#reprodução-dos-notebooks)
-7. [Protótipo: previsão do consumo elétrico na hora seguinte](#protótipo-previsão-do-consumo-elétrico-na-hora-seguinte)
-8. [Relatório técnico](#relatório-técnico)
-9. [Limitações](#limitações)
-10. [Autores](#autores)
-11. [Licença e citação dos dados](#licença-e-citação-dos-dados)
 
 ---
 
