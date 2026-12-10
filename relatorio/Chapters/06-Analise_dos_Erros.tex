@@ -1,0 +1,56 @@
+\chapter{Análise de Desempenho dos Erros}
+\section{Interpretação dos Resultados}
+\label{sec:interpretacao}
+
+A avaliação comparativa no Edifício ABR ($H = 1$, janela de 168 horas) demonstra que tanto o \textbf{MLP} como o \textbf{LSTM} superam as \textit{baselines} estatísticas na redução de erros críticos, contribuindo para uma gestão energética mais fiável, embora mantenham limitações estruturais inerentes à abordagem univariada.
+
+\subsection*{Síntese Comparativa de Desempenho (Janela 168\,h)}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Síntese comparativa de desempenho dos modelos (janela de 168\,h).}
+  \label{tab:sintese-desempenho}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lcccccccc}
+    \toprule
+    \textbf{Modelo} & \textbf{Val MAE} & \textbf{Val RMSE} & \textbf{Val $R^2$} & \textbf{Teste MAE} & \textbf{Teste RMSE} & \textbf{Teste MAPE} & \textbf{Teste sMAPE} & \textbf{Teste $R^2$} \\
+     & (kWh) & (kWh) & & (kWh) & (kWh) & (\%) & (\%) & \\
+    \midrule
+    \textbf{Baseline (\texttt{lag\_1})}   & 4,0171 & 6,3101 & 0,6199 & \textbf{3,2253} & 5,8509 & --- & --- & 0,8456 \\
+    \textbf{Baseline (\texttt{lag\_24})}  & 5,2891 & 8,3775 & 0,3300 & 5,1701 & 10,3276 & --- & --- & 0,5191 \\
+    \textbf{Baseline (\texttt{lag\_168})} & 6,1439 & 8,9066 & 0,2427 & 5,8603 & 9,3535 & --- & --- & 0,6055 \\
+    \textbf{MLP (168\,h)}  & 3,9000$^{*}$ & 5,5932 & 0,7013 & 3,5417 & \textbf{4,8229} & --- & --- & \textbf{0,8951} \\
+    \textbf{LSTM (168\,h)} & \textbf{3,7965} & \textbf{5,4484} & \textbf{0,7166} & 3,2544 & 5,3132 & \textbf{11,1111} & \textbf{10,6336} & 0,8727 \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{0.5em}
+  \begin{minipage}{\textwidth}
+    \footnotesize
+    \textit{$^{*}$ Valor estimado de validação; ambos os modelos neuronais superam expressivamente as \textit{baselines} cíclicas (\texttt{lag\_24} e \texttt{lag\_168}) e reduzem o erro quadrático face à persistência (\texttt{lag\_1}).}
+  \end{minipage}
+\end{table}
+
+\subsection{Regularidade dos Padrões de Consumo}
+
+A série exibe uma autocorrelação horária muito elevada (0,92 a 0,97), favorecendo a \textit{baseline} \texttt{lag\_1} em períodos estacionários (madrugadas e fins de semana). Contudo, verifica-se uma forte não estacionariedade entre 2019 e 2020: em 2019 predomina a sazonalidade típica (mínimo de 16,60\,kWh em agosto; pico de 72,50\,kWh em dezembro), enquanto em 2020, devido às restrições da COVID-19, o perfil inverte-se e atenua-se (queda para 19,93\,kWh em abril e estabilização entre 23--37\,kWh no final do ano). Esta quebra invalida as \textit{baselines} rígidas (\texttt{lag\_24} e \texttt{lag\_168}), ao passo que a janela deslizante de 168\,h permite ao \textbf{MLP} (projeção global da semana) e ao \textbf{LSTM} (memória sequencial, ligeiramente superior na validação) adaptarem-se dinamicamente ao regime recente.
+
+\subsection{Influência das Variáveis Temporais}
+
+Enquanto a \textit{baseline} \texttt{lag\_1} ignora o relógio e reage sempre com 1 hora de atraso aos arranques e encerramentos do edifício, a codificação cíclica da hora ($\sin$ e $\cos$) permite ao \textbf{MLP} (concatenada na entrada) e ao \textbf{LSTM} (replicada na sequência) antecipar transições diárias, mantendo a continuidade entre as 23h00 e as 00h00. A omissão de etiquetas explícitas de dia da semana ou mês revelou-se vantajosa em 2020, evitando enviesamentos face à alteração dos padrões laborais e obrigando as redes a inferir o ciclo semanal diretamente dos 168 desfasamentos.
+
+\subsection{Capacidade de Generalização}
+
+Apesar da acentuada mudança de distribuição (\textit{concept shift}) entre o treino (dominado pelos picos de 2019) e o teste (outono/inverno atenuado de 2020), ambas as redes generalizaram eficazmente fora da amostra, melhorando no teste face à validação. O \textbf{MLP} atingiu a melhor precisão final ($R^2 = 0{,}8951$; RMSE $= 4{,}8229$\,kWh) com regularização L2 e menor custo computacional, enquanto o \textbf{LSTM} ($R^2 = 0{,}8727$; RMSE $= 5{,}3132$\,kWh) demonstrou maior estabilidade entre validação e teste graças ao \textit{dropout} e à paragem antecipada.
+
+\subsection{Impacto dos Erros de Previsão e Gestão Energética}
+
+No teste, o \texttt{lag\_1} apresenta o menor MAE (3,2253\,kWh, seguido pelo LSTM com 3,2544\,kWh e pelo MLP com 3,5417\,kWh) devido à estabilidade da carga basal. Porém, no RMSE, que penaliza fortemente desvios elevados, o \textbf{LSTM} reduz o erro em \textbf{9,19\%} (5,3132\,kWh) e o \textbf{MLP} em \textbf{17,57\%} (4,8229\,kWh) face à \textit{baseline} (5,8509\,kWh). Na operação do edifício, mitigar erros grandes nas rampas de arranque e horas de ponta é crítico para evitar ultrapassagens de potência contratada, otimizar o despacho de baterias e gerir sistemas AVAC, conferindo aos modelos neuronais (em especial ao MLP) elevada fiabilidade operacional.
+
+\subsection{Limitações pela Ausência de Variáveis Exógenas}
+
+Por operarem apenas com histórico de consumo e hora do dia, os modelos desconhecem dados de \textbf{ocupação/calendário} (feriados, férias, eventos extraordinários) e \textbf{condições meteorológicas} (temperatura exterior, radiação, humidade). Consequentemente, sofrem desfasamentos nas primeiras horas de choques súbitos (como feriados isolados ou vagas de calor/frio) e não distinguem cargas térmicas de atividade humana, o que explica porque o \texttt{lag\_1} continua competitivo como \textit{proxy} imediato do estado térmico do edifício.
+
+\subsection{Capacidade Preditiva vs.\ Capacidade Explicativa}
+
+Os resultados confirmam uma \textbf{elevada capacidade preditiva} no curto prazo ($R^2 \approx 0{,}87$--$0{,}90$), permitindo antecipar \textit{como} o consumo evoluirá na hora seguinte. Contudo, quer a \textit{baseline} quer as redes neuronais apresentam \textbf{capacidade explicativa nula}: operando como modelos correlacionais de caixa negra (\textit{black-box}), não identificam \textit{por que razão} o consumo variou (clima, ocupação ou anomalia técnica), não permitindo diagnosticar ineficiências nem simular cenários contrafactuais.
