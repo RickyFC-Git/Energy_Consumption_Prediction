@@ -1,7 +1,9 @@
 # Previsão do Consumo Energético de Edifícios para Apoio à Gestão Inteligente
 
 Projeto Final da Unidade Curricular **Redes Neuronais e Aprendizagem Profunda**
+
 Licenciatura em Inteligência Artificial e Ciência de Dados — Universidade da Beira Interior (UBI)
+
 Ano letivo 2026/2027
 
 Previsão do consumo elétrico de um edifício universitário na hora seguinte, com modelos de aprendizagem profunda.
