@@ -53,18 +53,19 @@ anos completos, sem valores em falta nem horas com consumo nulo, e uma relação
 ```
 Energy_Consumption_Prediction/
 ├── dataset/
-│   ├── UVTgv_OD/demand/          # ficheiros originais de consumo (elétrico e térmico)
-│   ├── UVTgv_OD/production/      # ficheiros originais de produção (fotovoltaica, solar térmica, eólica)
+│   ├── UVTgv_OD/originais_zenodo/ # ficheiros tal como vêm do Zenodo (um por edifício, tipo e ano)
+│   ├── UVTgv_OD/demand/          # consumo elétrico e térmico, com 2019 e 2020 juntos num ficheiro por edifício
+│   ├── UVTgv_OD/production/      # produção (fotovoltaica, solar térmica, eólica)
 │   └── final/                    # dados preparados (saída da secção 4.2), ex.: electrical_demand.csv
 ├── notebooks/
 │   ├── part_4.1/                 # análise exploratória e preparação dos dados (um notebook por tipo de energia)
-│   ├── part_4.3/                 # definição do problema de previsão
-│   ├── ABR_MLP_168h.ipynb        # treino e avaliação do MLP (edifício ABR)
-│   ├── lstm_abr_168h.ipynb       # treino e avaliação da LSTM (edifício ABR)
-│   └── resultados_lstm/          # modelo, scalers, métricas e previsões da LSTM
+│   └── part_4.3/                 # definição do problema de previsão
+├── treino/
+│   ├── src/                      # scripts de treino e avaliação (MLP e LSTM)
+│   └── resultados/               # modelos, scalers, métricas, previsões e gráficos de cada modelo
 ├── prototipo/                    # aplicação Streamlit (secção 5 do enunciado)
 ├── relatorio/                    # relatório técnico em LaTeX (UBIMain.tex)
-├── src/                          # scripts auxiliares (ex.: diagrama PRISMA da revisão de literatura)
+│   └── scripts/prisma.py         # gera o diagrama PRISMA da revisão de literatura
 └── Projeto PCEEAGI.pdf           # enunciado do projeto
 ```
 
@@ -91,6 +92,9 @@ Divisão cronológica das amostras do edifício ABR:
 
 Desempenho no conjunto de teste do edifício ABR:
 
+> **A atualizar:** estes números são os da versão antiga (notebooks, semente 42). Os resultados finais são os de
+> `treino/resultados/`, depois de correr os scripts de treino.
+
 | Modelo | MAE (kWh) | RMSE (kWh) | R² |
 |---|---:|---:|---:|
 | Persistência (hora anterior) | 3,225 | 5,851 | 0,846 |
@@ -102,28 +106,76 @@ Desempenho no conjunto de teste do edifício ABR:
 Nenhum dos modelos supera a persistência em MAE, mas ambos reduzem o RMSE e aumentam o R², ou seja, cometem menos erros
 grandes. A análise completa está no relatório técnico.
 
-## Reprodução dos notebooks
+## Reprodução
 
 ### Ambiente
 
 ```bash
 conda create -n redes python=3.12 -y
 conda activate redes
-pip install numpy pandas matplotlib seaborn scikit-learn joblib tensorflow torch jupyter
+pip install numpy pandas matplotlib seaborn scikit-learn torch jupyter
 ```
 
-### Ordem de execução
+### Análise e preparação dos dados (notebooks)
 
 1. `notebooks/part_4.1/Eletrical_Demand_EDA.ipynb` — análise exploratória e preparação do consumo elétrico; gera
    `dataset/final/electrical_demand.csv`.
 2. `notebooks/part_4.1/*.ipynb` (restantes) — análise exploratória dos outros tipos de energia (opcional para a previsão).
 3. `notebooks/part_4.3/4.3_Problem_Definition.ipynb` — construção das amostras e verificação da ausência de fuga de informação.
-4. `notebooks/ABR_MLP_168h.ipynb` — treino e avaliação do MLP.
-5. `notebooks/lstm_abr_168h.ipynb` — treino e avaliação da LSTM (usa as amostras da secção 4.3 e `data_splits.csv`).
 
 Os notebooks procuram a pasta `dataset/` a partir da pasta onde são abertos, por isso devem ser executados dentro do
-repositório. O notebook do MLP foi desenvolvido no Google Colab e pede o ficheiro `electrical_demand.csv` por upload.
-Todos os modelos usam a semente 42.
+repositório.
+
+### Treino e avaliação dos modelos (`treino/`)
+
+Os dois modelos (MLP e LSTM) estão em PyTorch e usam exatamente o mesmo procedimento: otimizador Adam, perda MSE,
+lotes de 64 baralhados, paragem antecipada na validação e as mesmas sementes. A comparação depende só da arquitetura.
+
+| Ficheiro | Função |
+|---|---|
+| `treino/src/comum.py` | Leitura dos dados, amostras da secção 4.3, verificações (alinhamento e ausência de fuga), divisão, métricas, referências, análise de erros e gráficos |
+| `treino/src/nucleo.py` | Entradas de cada modelo, arquiteturas, grelhas de hiperparâmetros e ciclo de treino comum |
+| `treino/src/procurar.py` | Procura de hiperparâmetros **só na validação** (mesma grelha para os dois modelos, 3 sementes por configuração) |
+| `treino/src/treinar.py` | Treino final com 5 sementes e avaliação no teste |
+| `treino/src/comparar.py` | Tabela e gráfico finais: modelos vs. referências, skill, parâmetros e tempos (custo computacional) |
+
+Correr a partir da raiz do repositório, por esta ordem (precisa de `dataset/final/electrical_demand.csv`):
+
+```bash
+python treino/src/procurar.py --modelo mlp
+python treino/src/treinar.py  --modelo mlp
+python treino/src/procurar.py --modelo lstm     # ~1 h em CPU
+python treino/src/treinar.py  --modelo lstm     # ~1 h em CPU
+python treino/src/comparar.py
+```
+
+Protocolo de `treinar.py`, para cada semente (42, 1, 2, 3, 4):
+
+1. **Seleção:** treino no conjunto de treino, com paragem antecipada na validação, para obter a melhor época.
+2. **Modelo final:** novo treino em treino + validação durante esse número de épocas, com a normalização reajustada
+   a esses dados. Assim o modelo vê os meses mais recentes (verão de 2020) antes do teste.
+3. **Avaliação:** uma única avaliação no teste. As métricas são resumidas em média e desvio padrão entre sementes.
+
+O teste nunca é usado para escolher nada. O modelo guardado é o da semente com menor MAE de validação.
+
+Entradas:
+
+- **MLP:** consumo das últimas 168 h e hora do dia de $t+1$ (seno e cosseno).
+- **LSTM:** sequência de 168 passos, cada um com o consumo e a hora do dia desse passo. A hora de $t+1$ entra junto da
+  cabeça densa.
+- O consumo é normalizado com uma só média e um só desvio padrão.
+- O dia da semana não é usado: em 2020, o ciclo semanal dos dados desloca-se ao longo do ano em relação ao calendário.
+
+Resultados em `treino/resultados/`:
+
+- `procura_<modelo>_<edificio>_168h.csv`: procura de hiperparâmetros.
+- `<edificio>_<modelo>_168h/`: modelo (`modelo.pt` e `config.json`, com a normalização), métricas por semente e
+  média/desvio padrão, comparação com as referências na validação e no teste, previsões, maiores erros, erro por hora,
+  histórico de treino e gráficos.
+- `comparacao_<edificio>_168h.csv` e `.png`: comparação final.
+
+Opções comuns: `--edificio` (`ABR`, `C`, `ICSTM`), `--lookback` (168), `--epocas` (100), `--paciencia` (10),
+`--sementes`. No `treinar.py`, `--config '{"lr": 0.001}'` substitui hiperparâmetros da configuração escolhida.
 
 ---
 
@@ -223,7 +275,6 @@ No VS Code (extensão LaTeX Workshop), usar a receita **latexmk (lualatex)**. Os
 - O conjunto de dados não inclui meteorologia nem ocupação.
 - O consumo muda de comportamento entre 2019 e 2020, e a validação e o teste estão ambos em 2020.
 - A LSTM atingiu o melhor erro de validação na primeira época, o que indica sobreajuste nas épocas seguintes.
-- Cada modelo foi treinado uma única vez (semente 42), sem repetições.
 
 ## Autores
 
