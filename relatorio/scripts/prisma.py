@@ -1,3 +1,9 @@
+"""Gera o diagrama PRISMA da revisão de literatura (relatorio/Figures/Theme/prisma_revisao.png).
+
+Uso: python relatorio/scripts/prisma.py   (de qualquer pasta)
+"""
+from pathlib import Path
+
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -59,4 +65,4 @@ seta(E + LE, 30, D, 30)
 caixa(E, 4, LE, 8, "Estudos incluídos na revisão\n(n = 24)")
 seta(E + LE/2, 24, E + LE/2, 12)
 
-plt.savefig("relatorio/Figures/Theme/prisma_revisao.png", dpi=250, bbox_inches="tight")
+plt.savefig(Path(__file__).resolve().parents[1] / "Figures" / "Theme" / "prisma_revisao.png", dpi=250, bbox_inches="tight")
