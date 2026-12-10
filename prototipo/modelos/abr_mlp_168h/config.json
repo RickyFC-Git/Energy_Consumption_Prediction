@@ -1,0 +1,10 @@
+{
+  "nome": "MLP (168 h)",
+  "edificio": "ABR",
+  "tipo": "mlp",
+  "lookback": 168,
+  "pesos": "pesos.npz",
+  "scalers": "scalers.npz",
+  "arquitetura": "MLP 170-64-32-1, ReLU, saída linear",
+  "entradas": "168 consumos + hora_sin + hora_cos"
+}

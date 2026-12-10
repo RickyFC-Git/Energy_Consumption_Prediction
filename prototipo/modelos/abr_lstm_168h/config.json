@@ -1,0 +1,10 @@
+{
+  "nome": "LSTM (168 h)",
+  "edificio": "ABR",
+  "tipo": "lstm",
+  "lookback": 168,
+  "pesos": "pesos.npz",
+  "scalers": "scalers.npz",
+  "arquitetura": "LSTM 2 camadas, 64 unidades, dropout 0.2, cabeça 64-32-1",
+  "entradas": "168 passos x [consumo normalizado, hora_sin, hora_cos]"
+}
