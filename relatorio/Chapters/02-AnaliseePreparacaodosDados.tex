@@ -91,16 +91,6 @@ Na Figura~\ref{fig:elec_semana}, pode-se ver que, em 2019, o consumo é maior en
 
 Na Figura~\ref{fig:elec_estacao}, pode-se ver que, no C, o consumo é maior no inverno do que no verão nos dois anos. No ABR isso só acontece em 2019, já que em 2020 o verão passa a ser a estação com mais consumo. No ICSTM o consumo é maior no verão e no outono.
 
-Com base nesta análise, \textbf{escolheu-se o edifício ABR para a previsão do consumo elétrico}, por ser o edifício com maior consumo, não ter horas com consumo nulo e ter a relação mais forte com o consumo da hora anterior.
-
-\subsection{Preparação dos dados do edifício ABR}
-\label{sec:preparacao_abr}
-Os registos do ABR estão ordenados por data, sem datas repetidas e com intervalos de 1 hora entre 1 de janeiro de 2019 e 31 de dezembro de 2020, num total de 17\,520 registos. O ABR não tem valores em falta nem horas com consumo nulo, pelo que não foi necessária qualquer interpolação. Nos outros dois edifícios, só o ICSTM precisou de tratamento: as sequências de zeros até 3 horas foram interpoladas (248 horas) e as mais longas foram mantidas e assinaladas (421 horas), por poderem corresponder a paragens reais do edifício.
-
-Consideraram-se atípicos os valores a mais de 3 desvios padrão da média do consumo da mesma hora e dia da semana, em cada ano. No ABR foram identificadas 112 horas atípicas em 2019 (1,3\%), todas em dezembro, e 17 em 2020 (0,2\%), 12 delas em outubro. Estes valores foram assinalados, mas mantidos, por poderem corresponder a consumo real.
-
-As variáveis temporais usadas pelos modelos (hora do dia em seno e cosseno) são descritas no Capítulo~\ref{chap:problema}.
-
 \section{Consumo Térmico}
 Tal como no consumo elétrico, os dados de consumo térmico não têm valores em falta. Os três edifícios têm o mesmo número de horas com consumo nulo (744), que correspondem todas a julho de 2019, um mês sem aquecimento. Em 2020 não há horas com consumo nulo.
 
@@ -136,7 +126,7 @@ Os ficheiros \texttt{PV\_01.csv}, \texttt{PV\_02.csv} e \texttt{PV\_rooftop\_133
     \label{fig:pv_distribuicao}
 \end{figure}
 
-Na Figura~\ref{fig:pv_distribuicao}, pode-se ver que a distribuição é assimétrica positiva nos três parques, porque grande parte das horas tem produção nula.
+Na Figura \ref{fig:pv_distribuicao}, pode-se ver que a distribuição é assimétrica positiva nos três parques, porque grande parte das horas tem produção nula.
 
 \begin{figure}[H]
     \centering
@@ -185,12 +175,20 @@ O ficheiro \texttt{Wind.csv} contém 8760 registos horários do fator de capacid
 Na Figura~\ref{fig:eolica}, pode-se ver que a produção eólica, embora baixa e muito dependente das condições meteorológicas, tem um padrão sazonal e diário: é maior na primavera (com o máximo em abril) e menor no verão (julho e agosto), e ao longo do dia é maior entre as 10h e as 17h, sobretudo na primavera. Pelo critério dos 3 desvios padrão em relação à média da mesma hora e do mesmo mês, foram identificadas 280 horas atípicas (3,2\%), correspondentes a rajadas. Estas horas foram mantidas, tal como os zeros, por corresponderem a produção real.
 
 \section{Conclusão da escolha de edifício e tipo de consumo}
-Após a análise exploratória, escolheu-se o consumo elétrico do edifício ABR para a previsão, pelas seguintes razões:
+Após a análise exploratória, escolheu-se o \textbf{consumo elétrico do edifício ABR para a previsão}, pelas seguintes razões:
 \begin{itemize}
     \item tem dois anos completos de registos horários (2019 e 2020), enquanto a produção só tem um ano;
     \item não tem valores em falta nem horas com consumo nulo, ao contrário do ICSTM, e é o edifício com maior consumo;
     \item tem uma autocorrelação muito forte com a hora anterior (cerca de 0,97) e com a mesma hora do dia anterior, o que mostra que o histórico do consumo contém informação útil para prever a hora seguinte;
     \item tem um padrão diário claro, com o máximo entre as 10h e as 11h.
 \end{itemize}
+
 O consumo térmico foi posto de parte por ser quase nulo durante metade do ano, e a produção por só ter um ano de dados e depender sobretudo das condições meteorológicas, que não fazem parte do dataset.
 
+\subsection{Preparação dos dados do edifício ABR}
+\label{sec:preparacao_abr}
+Os registos do ABR estão ordenados por data, sem datas repetidas e com intervalos de 1 hora entre 1 de janeiro de 2019 e 31 de dezembro de 2020, num total de 17\,520 registos. O ABR não tem valores em falta nem horas com consumo nulo, pelo que não foi necessária qualquer interpolação. Nos outros dois edifícios, só o ICSTM precisou de tratamento: as sequências de zeros até 3 horas foram interpoladas (248 horas) e as mais longas foram mantidas e assinaladas (421 horas), por poderem corresponder a paragens reais do edifício.
+
+Consideraram-se atípicos os valores a mais de 3 desvios padrão da média do consumo da mesma hora e dia da semana, em cada ano. No ABR foram identificadas 112 horas atípicas em 2019 (1,3\%), todas em dezembro, e 17 em 2020 (0,2\%), 12 delas em outubro. Estes valores foram assinalados, mas mantidos, por poderem corresponder a consumo real.
+
+As variáveis temporais usadas pelos modelos (hora do dia em seno e cosseno) são descritas no Capítulo~\ref{chap:problema}.
