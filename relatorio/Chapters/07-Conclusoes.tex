@@ -1,7 +1,33 @@
 \chapter{Conclusões e Limitações do Trabalho}
 \label{chap:conclusoes}
 
-Após a realização deste trabalho, é possível concluir que o melhor modelo que encontrámos para o trabalho é o MLP, o que difere um pouco da Revisão de Literatura. No entanto, o trabalho apresenta algumas limitações devido à extrutura do dataset e à extrutura do trabalho nos dois modelos.
+Após a realização deste trabalho, é possível responder ás perguntas levantadas inicialmente:
+
+\textbf{\underline{Existem padrões diários ou sazonais no consumo energético?}}
+
+É possível observar padrões tanto diários como sazonais em tanto em consumo como na produção de energia, sendo que o consumo energético e produção solar são mais elevados durante o dia e mais baixos durante a noite(nulo na produção solar), e que o consumo térmico,  é mais elevado durante o inverno e mais baixo durante o verão(com nulos no verão).
+
+\textbf{\underline{Que variáveis temporais ajudam a explicar o consumo?}}
+
+O dataset só consta uma variável temporal, a hora e o dia do ano. Por isso, esta é a única variável temporal que ajuda a explicar o consumo.
+
+\textbf{\underline{Que modelos apresentam melhor desempenho na previsão?}}
+
+Foram testados dois modelos, sendo estes o MLP e a LSTM, sendo que o MLP apresentou melhores resultados de desempenho, o que difere da Revisão de Literatura.
+
+\textbf{\underline{Em que períodos ocorrem os maiores erros de previsão?}}
+
+Os períodos vão de 5 de outubro até 31 no LSTM, quanto mais tempo passa, menos erros acontecem. Na MLP vão de 17 se setembro até 21 de dezembro, com erros mais separados.
+
+\textbf{\underline{Como poderá a previsão apoiar a gestão energética de um edifício?}}
+
+A previsão ajuda a gestão energética, pois assim conseguimos prever valores futuros e previnir gastos desnecessários, ou perceber quando é necessário aumentar a produção de energia, ou até mesmo reduzir o consumo energético.
+
+
+
+
+
+Após responder às perguntas é possível perceber que o trabalho responde a tudo aquilo que foi proposto, contudo o trabalho apresenta algumas limitações devido à extrutura do dataset e à extrutura do trabalho nos dois modelos.
 
 \section{Limitações pela ausência de variáveis exógenas}
 Por usarem apenas o histórico do consumo e a hora do dia, os modelos não conhecem
