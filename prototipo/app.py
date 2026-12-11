@@ -68,8 +68,9 @@ mostrar_base = st.sidebar.multiselect("Referências (baselines)", list(av.BASELI
 st.sidebar.header("3. Período")
 opcoes_periodo = {"Teste (avaliação final)": "Test", "Validação": "Validation", "Treino": "Train", "Personalizado": None}
 periodo = st.sidebar.radio("Período a analisar", list(opcoes_periodo))
-if periodo == "Treino":
-    st.sidebar.caption("⚠️ Período de treino: os modelos foram ajustados com estes dados, por isso não mede generalização. Usa Validação ou Teste.")
+if periodo in ("Treino", "Validação"):
+    st.sidebar.caption("Os modelos finais foram treinados com treino + validação, por isso estes períodos "
+                       "não medem generalização. Usa o Teste para avaliar.")
 
 # ----------------------------------------------------------------------------- amostras e previsões
 L = max([todos[i].lookback for i in escolhidos], default=168)
@@ -102,11 +103,12 @@ base_all = av.previsoes_baseline(Xh)
 prev_base = {k: base_all[k] for k in mostrar_base}
 todas_prev = {**prev, **prev_base}
 
-tr_mask = dados.mascara_split(t_all, splits, "Train")
-limiar_pico = float(np.quantile(y_all[tr_mask], 0.90))
+# limiar de pico = P90 do consumo de treino + validação (o mesmo de treino/src/treinar.py), sem usar o teste
+tv_mask = dados.mascara_split(t_all, splits, "Train") | dados.mascara_split(t_all, splits, "Validation")
+limiar_pico = float(np.quantile(y_all[tv_mask], 0.90))
 
 # ----------------------------------------------------------------------------- cabeçalho
-st.title("⚡ Previsão do consumo elétrico na hora seguinte")
+st.title("Previsão do consumo elétrico na hora seguinte")
 st.caption(f"Edifício **{edificio}** · {periodo.lower()}: {t[0]:%d/%m/%Y %H:%M} → {t[-1]:%d/%m/%Y %H:%M} "
            f"({len(t)} horas). Cada previsão usa apenas o consumo até à hora anterior e a hora do dia a prever.")
 
@@ -174,7 +176,7 @@ with aba1:
     for (nome, p), cor in zip(prev_base.items(), CORES_BASE):
         f.add_scatter(x=t, y=p, name=nome, line=dict(color=cor, width=1, dash="dot"), visible="legendonly")
     f.add_hline(y=limiar_pico, line=dict(color="orange", dash="dot"),
-                annotation_text=f"limiar de pico ({_fmt(limiar_pico, 1)} kWh, P90 do treino)")
+                annotation_text=f"limiar de pico ({_fmt(limiar_pico, 1)} kWh, P90 de treino + validação)")
     f.update_layout(height=480, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Consumo (kWh/h)", hovermode="x unified",
                     legend=dict(orientation="h", y=1.08), xaxis=dict(rangeslider=dict(visible=True)))
     if principal:
@@ -253,7 +255,7 @@ with aba3:
 
         pk = e["observado"] >= limiar_pico
         if pk.any():
-            st.markdown(f"**Picos de consumo** (≥ {_fmt(limiar_pico, 1)} kWh, percentil 90 do treino): {int(pk.sum())} horas · "
+            st.markdown(f"**Picos de consumo** (≥ {_fmt(limiar_pico, 1)} kWh, percentil 90 de treino + validação): {int(pk.sum())} horas · "
                         f"MAE nos picos {_fmt(e.loc[pk, 'erro_abs'].mean())} kWh · "
                         f"{100 * (e.loc[pk, 'erro'] < 0).mean():.0f}% subestimados.")
         st.caption("Limitação: o dataset não tem ocupação, horários nem meteorologia. O modelo prevê o consumo, mas não explica as suas causas. "

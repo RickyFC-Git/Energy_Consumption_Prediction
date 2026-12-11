@@ -5,6 +5,18 @@
   "lookback": 168,
   "pesos": "pesos.npz",
   "scalers": "scalers.npz",
-  "arquitetura": "MLP 170-64-32-1, ReLU, saída linear",
-  "entradas": "168 consumos + hora_sin + hora_cos"
+  "configuracao": {
+    "camadas": [
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "parametros": 30209,
+  "semente": 42,
+  "epocas_modelo_final": 2,
+  "treinado_com": "treino + validação",
+  "entradas": "vetor [consumo normalizado de t-L+1..t, sin e cos da hora de t+1]"
 }

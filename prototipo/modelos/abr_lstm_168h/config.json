@@ -5,6 +5,16 @@
   "lookback": 168,
   "pesos": "pesos.npz",
   "scalers": "scalers.npz",
-  "arquitetura": "LSTM 2 camadas, 64 unidades, dropout 0.2, cabeça 64-32-1",
-  "entradas": "168 passos x [consumo normalizado, hora_sin, hora_cos]"
+  "configuracao": {
+    "camadas": 2,
+    "dropout": 0.2,
+    "lr": 0.0001,
+    "unidades": 64,
+    "weight_decay": 0.0
+  },
+  "parametros": 53121,
+  "semente": 42,
+  "epocas_modelo_final": 9,
+  "treinado_com": "treino + validação",
+  "entradas": "sequência de L passos [consumo normalizado, sin e cos da hora do passo]; sin e cos da hora de t+1 juntos à última saída da LSTM, antes da cabeça densa"
 }
