@@ -53,7 +53,7 @@ anos completos, sem valores em falta nem horas com consumo nulo, e uma relação
 
 ```
 Energy_Consumption_Prediction/
-├── dataset/
+├── dataset/                        # dados e enunciado do projeto (Projeto PCEEAGI.pdf)
 │   ├── UVTgv_OD/originais_zenodo/  # ficheiros tal como vêm do Zenodo (um por edifício, tipo e ano)
 │   ├── UVTgv_OD/demand/            # consumo elétrico e térmico, com 2019 e 2020 juntos num ficheiro por edifício
 │   ├── UVTgv_OD/production/        # produção (fotovoltaica, solar térmica, eólica)
@@ -68,7 +68,7 @@ Energy_Consumption_Prediction/
 ├── relatorio/                      # relatório em LaTeX (UBIMain.tex, capítulos, figuras, bibliografia)
 │   └── scripts/                    # scripts que geram figuras do relatório (ex.: prisma.py)
 ├── requirements.txt                # dependências do protótipo e dos testes
-└── Projeto PCEEAGI.pdf             # enunciado do projeto
+└── relatorio_final_PCEEAGI.pdf     # relatório final (PDF compilado de relatorio/)
 ```
 
 ## Metodologia
@@ -191,9 +191,6 @@ C e ICSTM e mostra a previsão para a hora seguinte, o consumo observado contra 
 modelos de referência (*baselines*) e os períodos com erro elevado. A inferência é feita em NumPy: **não precisa de
 PyTorch nem de TensorFlow**.
 
-> **Nota:** os modelos incluídos no protótipo ainda são os da versão anterior (notebooks, semente 42). Os modelos
-> finais de `treino/resultados/` ainda não foram exportados para o protótipo.
-
 ### Executar
 
 Com o ambiente criado em [Ambiente](#ambiente) (basta o `requirements.txt` da raiz):
@@ -215,49 +212,46 @@ python -m pytest tests -q        # ou: python tests/test_nucleo.py
 | Ficheiro / pasta | Função |
 |---|---|
 | `app.py` | Interface (barra lateral: edifício, modelos, período; separadores: observado vs. previsto, métricas, erros) |
-| `dados.py` | Leitura do CSV e construção das amostras da secção 4.3 (janela de 168 h + hora cíclica de $t+1$) |
-| `modelos.py` | Modelos em NumPy (LSTM e MLP) e descoberta automática das pastas em `modelos/` |
+| `dados.py` | Leitura do CSV e construção das amostras (janela de 168 h + hora cíclica de $t+1$), igual a `treino/src/comum.py` |
+| `modelos.py` | Modelos em NumPy (MLP e LSTM, com as mesmas entradas do treino) e descoberta automática das pastas em `modelos/` |
 | `avaliacao.py` | MAE, RMSE, R², baselines, episódios de erro elevado, erro por hora, picos |
-| `tools/exportar_lstm.py` | Converte um `.pt` do PyTorch (sem precisar de PyTorch) e reconstrói os scalers do treino |
-| `tools/exportar_mlp.py` | Converte o `.keras` e os scalers `.joblib` do MLP (lê os pesos com `h5py`, sem TensorFlow) |
-| `dados/` | `electrical_demand.csv` (saída da secção 4.2) e `data_splits.csv` (divisão cronológica 70/15/15) |
-| `modelos/<id>/` | `config.json`, `pesos.npz` e `scalers.npz` de cada modelo (e `original/` com os ficheiros do treino) |
-| `tests/` | Reprodução das previsões dos notebooks, ausência de fuga de informação, lógica de erros |
+| `tools/exportar_modelo.py` | Converte um modelo de `treino/resultados/` (`modelo.pt` + `config.json`) para o formato do protótipo, sem precisar de PyTorch |
+| `dados/` | `electrical_demand.csv` (cópia de `dataset/final/`) e `data_splits.csv` (divisão cronológica 70/15/15, a mesma do treino) |
+| `modelos/<id>/` | `config.json`, `pesos.npz` e `scalers.npz` (média e desvio padrão do consumo e limiar de pico) de cada modelo |
+| `tests/` | Reprodução das previsões de teste do treino, ausência de fuga de informação, previsão da hora seguinte, lógica de erros |
 
-### Acrescentar um modelo (outro edifício, MLP, CNN...)
+### Acrescentar ou atualizar um modelo
 
-1. Treinar e guardar os pesos e os scalers (o notebook do MLP já os guarda).
-2. Exportar para uma pasta nova em `modelos/`:
-   - LSTM:
-     ```bash
-     python tools/exportar_lstm.py --edificio C --pt <modelo.pt> --saida modelos/c_lstm_168h --nome "LSTM (168 h)"
-     ```
-   - MLP:
-     ```bash
-     python tools/exportar_mlp.py --edificio ABR --pasta_resultados abr_mlp_168h_results --saida modelos/abr_mlp_168h --nome "MLP (168 h)"
-     ```
-3. Reabrir a aplicação: o modelo aparece automaticamente. Para o validar, copiar para `tests/` as previsões de teste do
-   notebook (`mlp_abr_168h_test_predictions.csv`, já incluído para o ABR) e correr os testes.
+1. Treinar o modelo com `treino/src/treinar.py` (ver acima). O resultado fica em `treino/resultados/<edificio>_<modelo>_168h/`.
+2. Exportar para uma pasta em `modelos/` (a partir de `prototipo/`):
+   ```bash
+   python tools/exportar_modelo.py --pasta ../treino/resultados/abr_mlp_168h  --saida modelos/abr_mlp_168h
+   python tools/exportar_modelo.py --pasta ../treino/resultados/abr_lstm_168h --saida modelos/abr_lstm_168h
+   ```
+3. Reabrir a aplicação: o modelo aparece automaticamente. Para o validar, copiar `previsoes_teste.csv` da pasta de
+   resultados para `tests/<modelo>_abr_168h_previsoes_teste.csv` e correr os testes.
 
 Para um tipo de rede novo (1D-CNN, GRU...), acrescentar a função de inferência em `modelos.py` (uma função `*_forward`
 e um ramo em `Modelo.prever`).
 
-### Modelos incluídos (versão anterior)
+### Modelos incluídos
+
+O protótipo usa o modelo guardado de cada arquitetura, que é o da semente com menor erro de validação (semente 42 nos
+dois casos), treinado em treino + validação. Por isso, as métricas que a aplicação mostra no teste são as dessa semente
+e não a média das 5 sementes apresentada em [Resultados](#resultados).
 
 | Modelo | Edifício | Validação da exportação | Teste (MAE / RMSE / R²) |
 |---|---|---|---|
-| LSTM (168 h) | ABR | Reproduz o notebook (diferença máx. 1e-5 kWh) | 3,254 / 5,313 / 0,873 |
-| MLP (168 h) | ABR | Reproduz o notebook (diferença máx. 2e-5 kWh) | 3,542 / 4,823 / 0,895 |
+| MLP (168 h) | ABR | Reproduz as previsões do treino (diferença máx. 1e-5 kWh) | 2,938 / 4,325 / 0,916 |
+| LSTM (168 h) | ABR | Reproduz as previsões do treino (diferença máx. 1e-5 kWh) | 3,312 / 5,302 / 0,873 |
 | Persistência (referência) | Todos | — | 3,225 / 5,851 / 0,846 |
 
 ### Notas importantes
 
-- Cada previsão usa apenas o consumo até $t$ e a hora do dia de $t+1$ (ver secção 4.3). As variáveis de dia da semana
-  estão desativadas (o ciclo semanal de 2020 está desalinhado com o calendário).
-- Os scalers da LSTM não estavam guardados no `.pt`; foram reconstruídos com o conjunto de treino (as previsões de teste
-  do notebook são reproduzidas com uma diferença máxima de 1e-5 kWh).
-- O período de **teste** só deve ser usado na avaliação final; escolher modelos ou hiperparâmetros com ele invalida a
-  avaliação.
+- Cada previsão usa apenas o consumo até $t$ e a hora do dia de $t+1$. As variáveis de dia da semana estão desativadas
+  (o ciclo semanal de 2020 está desalinhado com o calendário).
+- Os modelos finais foram treinados com treino + validação, por isso só o período de **teste** mede a generalização.
+  Escolher modelos ou hiperparâmetros com ele invalida a avaliação.
 
 ---
 

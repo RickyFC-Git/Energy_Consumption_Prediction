@@ -12,5 +12,5 @@ A divisão dos dados é cronológica (70\% treino, 15\% validação e 15\% teste
 Cada previsão usa apenas informação disponível no instante $t$. Um teste automático de fuga de informação altera os valores futuros da série e confirma que as entradas das amostras anteriores não mudam. Outro teste confirma que o protótipo reproduz as previsões de teste guardadas pelos scripts de treino, o que mostra que a aplicação e o treino dão o mesmo resultado.
 
 \section{Resultados}
-Os resultados dos modelos usados pelo protótipo estão na Tabela~\ref{tab:comparacao_modelos}. O protótipo mostra as mesmas métricas para qualquer período escolhido, e também os episódios de erro elevado e o erro por hora do dia, descritos na Secção~\ref{sec:analise_erros}.
+Os resultados dos dois modelos estão na Tabela~\ref{tab:comparacao_modelos}, como média de 5 sementes. O protótipo usa o modelo guardado de cada arquitetura, que é o da semente com menor erro de validação (a semente 42, nos dois casos). Por isso, as métricas que mostra no teste são as dessa semente: um MAE de 2,94~kWh no MLP e de 3,31~kWh na LSTM, contra 3,23~kWh da persistência. Além do teste, o protótipo calcula estas métricas para qualquer período escolhido e mostra também os episódios de erro elevado e o erro por hora do dia, descritos na Secção~\ref{sec:analise_erros}.
 
