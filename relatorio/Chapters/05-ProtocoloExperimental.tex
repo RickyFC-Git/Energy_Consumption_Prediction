@@ -14,16 +14,3 @@ Cada previsão usa apenas informação disponível no instante $t$. Um teste aut
 \section{Resultados}
 Os resultados dos modelos usados pelo protótipo estão na Tabela~\ref{tab:comparacao_modelos}. O protótipo mostra as mesmas métricas para qualquer período escolhido, e também os episódios de erro elevado e o erro por hora do dia, descritos na Secção~\ref{sec:analise_erros}.
 
-\section{Limitações}
-\begin{itemize}
-    \item Só existem modelos treinados para o edifício ABR. A aplicação suporta o C e o ICSTM, mas faltam os modelos correspondentes.
-    \item A previsão é feita apenas a 1 hora.
-    \item As variáveis de calendário de dia da semana não foram usadas.
-    \item Não são usados dados meteorológicos nem outras fontes externas.
-\end{itemize}
-
-\section{Trabalho futuro}
-\begin{itemize}
-    \item Treinar e exportar modelos para os edifícios C e ICSTM.
-    \item Testar horizontes maiores (por exemplo, $t+24$) e modelos que tratem melhor os picos de consumo.
-\end{itemize}

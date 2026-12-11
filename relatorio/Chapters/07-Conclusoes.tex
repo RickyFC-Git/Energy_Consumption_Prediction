@@ -1,3 +1,32 @@
-\chapter{Conclusões}
+\chapter{Conclusões e Limitações do Trabalho}
 \label{chap:conclusoes}
 
+Após a realização deste trabalho, é possível concluir que houve algumas limitações devido à extrutura do dataset e à extrutura do trabalho.
+
+\section{Limitações pela ausência de variáveis exógenas}
+Por usarem apenas o histórico do consumo e a hora do dia, os modelos não conhecem
+ a ocupação nem o calendário (feriados, férias e eventos), nem as condições meteorológicas (temperatura, radiação e humidade). Por isso, erram mais nas primeiras horas de mudanças súbitas,
+ como o dia de baixa atividade de 28 de outubro de 2020, e não conseguem distinguir o consumo associado ao clima do associado à atividade humana. Para além disso, o teste cobre apenas o outono de 2020, um ano com uma mudança de comportamento no consumo, pelo que o desempenho pode ser diferente noutros períodos.
+
+ \section{Limitações dos modelos e aplicação}
+ Os dois modelos que foram criados apenas são treinados apenas para o edifício ABR (é possível mudar), sendo que na aplicação não suporta os modelos dos outros dois edífícios. Para além disso, não é possível a aplicação trabalha com dados históricos, não estando ligada a medições em tempo real, pelo que simula as previsões que teriam sido feitas nesse período e não previsões reais. Por fim, os modelos não conseguem ser retreinados dentro da aplicação, ou seja se o comportamento mudar não é possível acompanhar essa mudança.
+
+ Acerca do modelo, a previsão é efetuada apenas em relação a horas, não sendo possível prever, por exemplo, as próximas 24 horas e os dois modelos subestimam a maioria dos picos de consumo (58\%) e têm os maiores erros na subida da manhã, entre as 8h e as 9h. Para além disso, cada previsão precisa das 168 horas anteriores de consumo, pelo que não é possível prever a primeira semana da série nem períodos sem uma semana completa de registos.
+
+
+
+
+
+\section{Trabalho futuro}
+\begin{itemize}
+    \item Treinar e exportar modelos para os edifícios C e ICSTM.
+    \item Testar horizontes maiores (por exemplo, $t+24$) e modelos que tratem melhor os picos de consumo.
+\end{itemize}
+
+\section{Limitações}
+\begin{itemize}
+
+    \item O modelo usado em cada arquitetura corresponde a uma só semente (a que teve menor erro na validação), enquanto a Tabela~\ref{tab:comparacao_modelos} apresenta a média de cinco sementes, pelo que as métricas mostradas podem diferir ligeiramente.
+    \item As previsões são valores únicos, sem intervalo de confiança, pelo que a aplicação não indica o grau de incerteza de cada previsão.
+
+\end{itemize}
