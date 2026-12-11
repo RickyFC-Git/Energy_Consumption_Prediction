@@ -10,14 +10,15 @@ import dados, modelos, avaliacao  # noqa: E402
 
 
 def test_reproduz_previsoes_lstm_do_notebook():
-    """O LSTM em NumPy tem de reproduzir as previsões de teste guardadas pelo notebook (PyTorch)."""
+    """O LSTM em NumPy tem de reproduzir as previsões de teste guardadas pelo treino (PyTorch, semente guardada)."""
     m = modelos.descobrir_modelos()["abr_lstm_168h"]
     am = dados.construir_amostras(dados.carregar_serie("ABR"), 168, 1)
     te = dados.mascara_split(am["t_alvo"], dados.carregar_splits(), "Test")
     pred = m.prever(am["X_hist"][te], am["X_cal"][te])
-    ref = pd.read_csv(Path(__file__).parent / "lstm_abr_168h_test_predictions.csv", parse_dates=["timestamp"])
-    assert (ref["timestamp"].values == am["t_alvo"][te].values).all()
-    assert np.abs(pred - ref["y_pred_lstm"].values).max() < 1e-3
+    ref = pd.read_csv(Path(__file__).parent / "lstm_abr_168h_previsoes_teste.csv", parse_dates=["data_hora"])
+    assert (ref["data_hora"].values == am["t_alvo"][te].values).all()
+    assert np.abs(pred - ref["LSTM"].values).max() < 1e-3
+    assert abs(np.abs(pred - am["y"][te]).mean() - 3.3116) < 1e-3          # MAE do teste (semente 42)
 
 
 def test_splits_tem_o_tamanho_esperado():
@@ -60,18 +61,15 @@ def test_episodios_de_erro():
     assert ep.iloc[1]["Erro máx. (kWh)"] == -12.0 and ep.iloc[1]["Duração (h)"] == 2
 
 
-def test_mlp_reproduz_previsoes_do_notebook_se_existir():
-    """Só corre depois de exportado o MLP e de copiado para tests/ o ficheiro test_predictions.csv do notebook."""
-    import pytest
-    ref_csv = Path(__file__).parent / "mlp_abr_168h_test_predictions.csv"
-    mods = modelos.descobrir_modelos()
-    if "abr_mlp_168h" not in mods or not ref_csv.exists():
-        pytest.skip("MLP ainda não exportado")
-    m = mods["abr_mlp_168h"]
+def test_mlp_reproduz_previsoes_do_treino():
+    m = modelos.descobrir_modelos()["abr_mlp_168h"]
     am = dados.construir_amostras(dados.carregar_serie("ABR"), 168, 1)
     te = dados.mascara_split(am["t_alvo"], dados.carregar_splits(), "Test")
-    ref = pd.read_csv(ref_csv, index_col=0, parse_dates=True)
-    assert np.abs(m.prever(am["X_hist"][te], am["X_cal"][te]) - ref["MLP"].values).max() < 1e-2
+    ref = pd.read_csv(Path(__file__).parent / "mlp_abr_168h_previsoes_teste.csv", parse_dates=["data_hora"])
+    pred = m.prever(am["X_hist"][te], am["X_cal"][te])
+    assert (ref["data_hora"].values == am["t_alvo"][te].values).all()
+    assert np.abs(pred - ref["MLP"].values).max() < 1e-3
+    assert abs(np.abs(pred - am["y"][te]).mean() - 2.9383) < 1e-3          # MAE do teste (semente 42)
 
 
 def test_mlp_forward_numpy():

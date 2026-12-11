@@ -18,10 +18,15 @@ def _sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x))
 
 
-def lstm_forward(x: np.ndarray, p: dict, camadas: int = 2) -> np.ndarray:
-    """LSTM do PyTorch (batch_first, ordem das portas i,f,g,o) + cabeça densa 64->32->1. x: (N, T, F)."""
+def lstm_forward(x: np.ndarray, aux: np.ndarray, p: dict) -> np.ndarray:
+    """LSTM do PyTorch (batch_first, portas i,f,g,o) + cabeça densa.
+
+    x: (N, T, F) sequência; aux: (N, k) calendário de t+1, concatenado à última saída da LSTM antes da cabeça
+    (cabeca.0: Linear(unidades + k, 32) -> ReLU -> cabeca.2: Linear(32, 1)). Dropout só existe no treino.
+    """
     seq = x.astype(np.float32)
     N, T, _ = seq.shape
+    camadas = len([k for k in p if k.startswith("lstm.weight_ih_l")])
     for k in range(camadas):
         w_ih, w_hh = p[f"lstm.weight_ih_l{k}"], p[f"lstm.weight_hh_l{k}"]
         b = p[f"lstm.bias_ih_l{k}"] + p[f"lstm.bias_hh_l{k}"]
@@ -37,9 +42,9 @@ def lstm_forward(x: np.ndarray, p: dict, camadas: int = 2) -> np.ndarray:
             h = _sigmoid(o) * np.tanh(c)
             saida[:, t, :] = h
         seq = saida
-    ultimo = seq[:, -1, :]
-    a = np.maximum(ultimo @ p["head.0.weight"].T + p["head.0.bias"], 0.0)
-    return a @ p["head.2.weight"].T + p["head.2.bias"]
+    ultimo = np.concatenate([seq[:, -1, :], aux.astype(np.float32)], axis=1)
+    a = np.maximum(ultimo @ p["cabeca.0.weight"].T + p["cabeca.0.bias"], 0.0)
+    return a @ p["cabeca.2.weight"].T + p["cabeca.2.bias"]
 
 
 def mlp_forward(x: np.ndarray, p: dict) -> np.ndarray:
@@ -65,23 +70,27 @@ class Modelo:
     pasta: Path
     meta: dict
 
-    def _entradas(self, X_hist: np.ndarray, X_cal: np.ndarray) -> np.ndarray:
+    def _entradas(self, X_hist: np.ndarray, X_cal: np.ndarray):
+        """Devolve (x, aux) como no treino (treino/src/nucleo.py): uma só média e desvio do consumo."""
         s = self.scalers
-        if self.tipo == "lstm":
-            # sequência (N, L, 1 + k): consumo normalizado (por coluna) + calendário repetido em todos os passos
-            lags = (X_hist - s["lag_mean"]) / s["lag_scale"]
-            cal = np.repeat(X_cal[:, None, :], lags.shape[1], axis=1)
-            return np.concatenate([lags[..., None], cal], axis=-1)
-        # mlp: vetor [lags, calendário] normalizado com o scaler de entrada
-        x = np.hstack([X_hist, X_cal])
-        return (x - s["in_mean"]) / s["in_scale"]
+        lags = ((X_hist - float(s["y_mean"])) / float(s["y_scale"])).astype(np.float32)
+        cal = X_cal.astype(np.float32)
+        if self.tipo == "mlp":
+            return np.hstack([lags, cal]), None          # [L consumos normalizados, sin e cos da hora de t+1]
+        # lstm: cada passo leva [consumo, sin e cos da hora desse passo]; sin/cos da hora de t+1 vão para a cabeça
+        L = lags.shape[1]
+        hora_alvo = np.rint(np.arctan2(cal[:, 0], cal[:, 1]) * 24 / (2 * np.pi)).astype(int) % 24
+        horas = (hora_alvo[:, None] - (L - np.arange(L))[None, :]) % 24          # H = 1
+        ang = 2 * np.pi * horas / 24
+        seq = np.stack([lags, np.sin(ang), np.cos(ang)], axis=-1).astype(np.float32)
+        return seq, cal
 
     def prever(self, X_hist: np.ndarray, X_cal: np.ndarray, lote: int = 4096) -> np.ndarray:
         """Previsão em kWh (já desnormalizada) para cada linha."""
         saidas = []
         for i in range(0, len(X_hist), lote):
-            x = self._entradas(X_hist[i:i + lote], X_cal[i:i + lote])
-            y = lstm_forward(x, self.pesos) if self.tipo == "lstm" else mlp_forward(x, self.pesos)
+            x, aux = self._entradas(X_hist[i:i + lote], X_cal[i:i + lote])
+            y = lstm_forward(x, aux, self.pesos) if self.tipo == "lstm" else mlp_forward(x, self.pesos)
             saidas.append(y.ravel())
         y = np.concatenate(saidas).astype(np.float64)
         return y * float(self.scalers["y_scale"]) + float(self.scalers["y_mean"])
