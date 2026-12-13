@@ -26,7 +26,7 @@ BORDA = "#E6DCC3"
 CARTAO = "#FFFEFA"
 COR_EDIF = {"ABR": AMARELO, "C": "#5E5A50", "ICSTM": "#B9B2A3"}
 
-st.set_page_config(page_title="Previsão do consumo · ABR", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="PCEEAGI", page_icon="⚡", layout="wide")
 
 st.markdown(f"""
 <style>
