@@ -26,7 +26,7 @@ BORDA = "#E6DCC3"
 CARTAO = "#FFFEFA"
 COR_EDIF = {"ABR": AMARELO, "C": "#5E5A50", "ICSTM": "#B9B2A3"}
 
-st.set_page_config(page_title="PCEEAGI", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="Previsão do consumo · ABR", page_icon="⚡", layout="wide")
 
 st.markdown(f"""
 <style>
@@ -165,11 +165,11 @@ def tabela_html(cabecalhos, linhas, destaque=None):
 def pagina_inicio():
     esq, dir_ = st.columns([3, 1], gap="large")
     with esq:
-        st.markdown('<div class="capa-curso">Projeto Prático· Redes Neuronais e Aprendizagem Profunda</div>'
+        st.markdown('<div class="capa-curso">Projeto Prático 4 · Redes Neuronais e Aprendizagem Profunda</div>'
                     '<div class="capa-titulo">Previsão do Consumo Energético de Edifícios para Apoio à '
                     'Gestão Inteligente</div>', unsafe_allow_html=True)
         st.markdown('<div class="capa-equipa">Adriana Abreu · Elif Koken · Leonor Rebola · Ricardo Costa · '
-                    'Vasco Trindade<br><span>Licenciatura em Inteligência Artificial e '
+                    'Vasco Trindade<br><span>Docente: Sandra Jardim · Licenciatura em Inteligência Artificial e '
                     'Ciência de Dados · Universidade da Beira Interior · 2026/2027</span></div>',
                     unsafe_allow_html=True)
     with dir_:
@@ -1096,7 +1096,7 @@ def pagina_modelos():
     st.markdown('<p class="nota">Média e desvio padrão de 3 sementes. A amarelo, a configuração escolhida; a linha tracejada é a persistência na validação.</p>',
                 unsafe_allow_html=True)
 
-    subtitulo("Curvas de aprendizagem (procura, semente 42)")
+    subtitulo("Curvas de aprendizagem (configuração escolhida, melhor semente: 42)")
     cols = st.columns(2, gap="large")
     for col, nome in [(cols[0], "MLP"), (cols[1], "LSTM")]:
         h = pd.read_csv(RES / f"abr_{nome.lower()}_168h" / "historico_treino.csv")
