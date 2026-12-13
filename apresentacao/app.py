@@ -165,11 +165,11 @@ def tabela_html(cabecalhos, linhas, destaque=None):
 def pagina_inicio():
     esq, dir_ = st.columns([3, 1], gap="large")
     with esq:
-        st.markdown('<div class="capa-curso">Projeto Prático 4 · Redes Neuronais e Aprendizagem Profunda</div>'
+        st.markdown('<div class="capa-curso">Projeto Prático · Redes Neuronais e Aprendizagem Profunda</div>'
                     '<div class="capa-titulo">Previsão do Consumo Energético de Edifícios para Apoio à '
                     'Gestão Inteligente</div>', unsafe_allow_html=True)
         st.markdown('<div class="capa-equipa">Adriana Abreu · Elif Koken · Leonor Rebola · Ricardo Costa · '
-                    'Vasco Trindade<br><span>Docente: Sandra Jardim · Licenciatura em Inteligência Artificial e '
+                    'Vasco Trindade<br><span>Licenciatura em Inteligência Artificial e '
                     'Ciência de Dados · Universidade da Beira Interior · 2026/2027</span></div>',
                     unsafe_allow_html=True)
     with dir_:
